@@ -1135,6 +1135,20 @@ body.cr-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 .xs-live-log{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:#f6f7f8}.xs-live-log[hidden]{display:none}.xs-live-log p{margin:0 0 2px;font-size:12px;color:#3a3f45}
 .xs-live-tip{margin:auto 0 0;font-size:11.5px;color:#8a929b;line-height:1.6}
 @media (max-width:760px){.xs-live-body{grid-template-columns:1fr}.xs-live-side{border-left:0;border-top:1px solid #e6e8eb}.xs-live-fr{height:60vh}}
+/* v35 미리보기 카드 통일: 전체 모양이 잘리지 않게 (가운데 맞춤 · 같은 크기) */
+.xs-tpls img{aspect-ratio:4/3;object-fit:contain;object-position:center;background:#F1F2F4;border-color:#E3E5E8;border-radius:6px;padding:3px;box-sizing:border-box}
+.xs-tpls button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+.xs-plist{display:block;margin:12px 0 8px}
+.xs-thgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px 8px;margin:8px 0 0}
+.xs-pc{position:relative;min-width:0}
+.xs-th{display:grid;gap:6px;width:100%;padding:0;border:0;background:none;font:inherit;font-size:11.5px;color:var(--xm,#5f6770);cursor:pointer;text-align:center;min-width:0}
+.xs-th img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;background:#F1F2F4;border:1px solid #E3E5E8;border-radius:6px;padding:3px;box-sizing:border-box}
+.xs-th:hover img{border-color:#8a929b}
+.xs-th span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xs-pdel{position:absolute;top:4px;right:4px;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:rgba(32,33,36,.72);color:#fff;font-size:13px;line-height:20px;cursor:pointer;opacity:0;transition:opacity .15s}
+.xs-pc:hover .xs-pdel,.xs-pdel:focus-visible{opacity:1}
+@media (hover:none){.xs-pdel{opacity:.85}}
+.xs-mytpl .xs-thgrid{margin-top:8px}
 /* ===== 발췌 · 모드 전환 + 자유 배치 ===== */
 .xs-top{flex-wrap:wrap;gap:10px}
 .xs-mode{display:inline-flex;border:1px solid var(--xl);border-radius:8px;overflow:hidden;margin-right:auto;margin-left:12px}
@@ -1454,21 +1468,34 @@ body:not(.fx-lock):not(.tfx-lock){overflow-y:visible!important}
 .fs-pre{grid-column:1/-1}
 /* 글 쓰는 칸 자체에는 포커스 테두리를 그리지 않음 (커서로 충분) */
 .writing-area[contenteditable=true]:focus-visible,.xs-ed:focus-visible,.cr-room [contenteditable=true]:focus-visible{outline:none}
-/* 마크다운 변환 서식 */
-.mds-set{margin:0 0 4px;padding:14px 4px 16px;border-bottom:1px solid var(--line,#E6E8EB)}
+/* 마크다운 변환 서식 — 한 항목 한 줄 */
+.mds-set{margin:0;padding:14px 4px 16px;border-bottom:1px solid var(--line,#E6E8EB)}
 .mds-h strong{font-size:12px}.mds-h small{display:block;font-size:10px;color:var(--muted,#80868d);margin-top:3px}
-.mds-grid{display:grid;grid-template-columns:minmax(92px,auto) 74px 70px 76px 76px minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:12px;font-size:12px}
-.mds-th{font-size:10.5px;color:var(--muted,#80868d)}
-.mds-n{font-weight:600;font-size:12px}.mds-n small{display:block;font-weight:400;font-size:10.5px;color:var(--muted,#80868d);font-family:ui-monospace,Menlo,monospace}
-.mds-c{display:inline-flex;align-items:center;gap:3px}
-.mds-c input{width:34px;height:26px;padding:0;border:1px solid var(--line2,#D9DDE1);border-radius:6px;background:none}
-.mds-c input.off{opacity:.35}
-.mds-x{border:0;background:none;color:var(--muted,#80868d);font-size:14px;cursor:pointer;padding:0 3px}
-.mds-num{width:64px;height:28px;padding:0 6px;border:1px solid var(--line2,#D9DDE1);border-radius:6px;background:var(--paper,#fff);color:inherit;font:inherit;font-size:12px}
-.mds-sel{width:72px;height:28px;border:1px solid var(--line2,#D9DDE1);border-radius:6px;background:var(--paper,#fff);color:inherit;font-size:12px}
-.mds-pv{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mds-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:10.5px;color:var(--muted,#80868d)}
-@media (max-width:640px){.mds-grid{grid-template-columns:1fr 1fr 1fr;}.mds-th{display:none}.mds-n{grid-column:1/-1;margin-top:8px}.mds-pv{grid-column:1/-1}}
+.mds-list{margin-top:10px;border:1px solid var(--line,#E6E8EB);border-radius:10px;overflow:hidden}
+.mds-row{display:grid;grid-template-columns:88px 58px 76px 72px 72px minmax(0,1fr);align-items:center;gap:8px;padding:6px 12px;border-top:1px solid var(--line,#E6E8EB);font-size:12px}
+.mds-row:first-child{border-top:0}
+.mds-head{padding:6px 12px;background:var(--wash,#F6F7F8);font-size:10.5px;color:var(--muted,#80868d)}
+.mds-n{font-weight:600;font-size:12px;line-height:1.25;white-space:nowrap}.mds-n small{display:block;font-weight:400;font-size:10px;color:var(--muted,#80868d);font-family:ui-monospace,Menlo,monospace}
+.mds-c{display:inline-flex;align-items:center;gap:2px}
+.mds-c input{width:28px;height:24px;padding:0;border:1px solid var(--line2,#D9DDE1);border-radius:6px;background:none;cursor:pointer}
+.mds-c input.off{opacity:.3}
+.mds-x{width:18px;height:22px;border:0;background:none;color:var(--muted,#80868d);font-size:13px;cursor:pointer;padding:0}
+.mds-sz{display:inline-flex;align-items:center;height:26px;border:1px solid var(--line2,#D9DDE1);border-radius:6px;background:var(--paper,#fff);overflow:hidden}
+.mds-num{width:100%;min-width:0;height:24px;padding:0 2px 0 7px;border:0;background:none;color:inherit;font:inherit;font-size:12px;-moz-appearance:textfield}
+.mds-num::-webkit-inner-spin-button{-webkit-appearance:none}
+.mds-sz em{font-style:normal;font-size:10px;color:var(--muted,#80868d);padding-right:6px}
+.mds-sel{width:100%;height:26px;padding:0 4px;border:1px solid var(--line2,#D9DDE1);border-radius:6px;background:var(--paper,#fff);color:inherit;font-size:12px}
+.mds-pv{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mds-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:10.5px;color:var(--muted,#80868d)}
+@media (max-width:640px){
+  .mds-head{display:none}
+  .mds-row{grid-template-columns:auto 1fr;grid-template-areas:"n pv" "ctl ctl";row-gap:6px;padding:9px 12px}
+  .mds-n{grid-area:n;display:flex;align-items:baseline;gap:6px}.mds-n small{display:inline}
+  .mds-pv{grid-area:pv;text-align:right}
+  .mds-row>.mds-c,.mds-row>.mds-sz,.mds-row>select{grid-row:2}
+  .mds-row{grid-template-columns:auto 64px 1fr 1fr;grid-template-areas:"n n pv pv" "c s i b"}
+  .mds-n{grid-area:n}.mds-pv{grid-area:pv}.mds-row>.mds-c{grid-area:c}.mds-row>.mds-sz{grid-area:s}.mds-row>select[data-f=italic]{grid-area:i}.mds-row>select[data-f=bold]{grid-area:b}
+}
 </style>
 </head>
 <body>
@@ -4895,13 +4922,13 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
   if (!anchor) return;
   const box = document.createElement('div'); box.className = 'mds-set'; box.id = 'mdsSet';
   box.innerHTML = `<div class="mds-h"><strong>마크다운 변환 서식</strong><small>변환할 때 글자에 바로 입혀요. 비워 두면 기본 모양 그대로예요.</small></div>
-    <div class="mds-grid"><span class="mds-th"></span><span class="mds-th">색</span><span class="mds-th">크기</span><span class="mds-th">기울임</span><span class="mds-th">굵게</span><span class="mds-th">미리보기</span>
-    ${ROWS.map(([k, n, ex]) => `<span class="mds-n">${n}<small>${ex.replace(/</g, '&lt;')}</small></span>
-      <span class="mds-c"><input type="color" data-m="${k}" data-f="color"><button type="button" class="mds-x" data-m="${k}" data-f="nocolor" title="색 지우기">×</button></span>
-      <span><input type="number" min="1" step="1" placeholder="—" data-m="${k}" data-f="size" class="mds-num"></span>
-      <span><select data-m="${k}" data-f="italic" class="mds-sel"><option value="">기본</option><option value="1">기울임</option><option value="0">바로</option></select></span>
-      <span><select data-m="${k}" data-f="bold" class="mds-sel"><option value="">기본</option><option value="1">굵게</option><option value="0">보통</option></select></span>
-      <span class="mds-pv" data-pv="${k}"></span>`).join('')}</div>
+    <div class="mds-list"><div class="mds-row mds-head" aria-hidden="true"><span></span><span>색</span><span>크기</span><span>기울임</span><span>굵게</span><span>미리보기</span></div>
+    ${ROWS.map(([k, n, ex]) => `<div class="mds-row"><span class="mds-n">${n}<small>${ex.replace(/</g, '&lt;')}</small></span>
+      <span class="mds-c"><input type="color" data-m="${k}" data-f="color" aria-label="${n} 색"><button type="button" class="mds-x" data-m="${k}" data-f="nocolor" title="색 지우기" aria-label="${n} 색 지우기">×</button></span>
+      <span class="mds-sz"><input type="number" min="1" step="1" placeholder="기본" data-m="${k}" data-f="size" class="mds-num" aria-label="${n} 크기"><em>px</em></span>
+      <select data-m="${k}" data-f="italic" class="mds-sel" aria-label="${n} 기울임"><option value="">기본</option><option value="1">기울임</option><option value="0">바로</option></select>
+      <select data-m="${k}" data-f="bold" class="mds-sel" aria-label="${n} 굵게"><option value="">기본</option><option value="1">굵게</option><option value="0">보통</option></select>
+      <span class="mds-pv" data-pv="${k}"></span></div>`).join('')}</div>
     <div class="mds-foot"><span>이미 쓴 글에는 바뀌지 않아요 · 새로 변환하는 글부터 적용</span><button type="button" class="btn small" data-mreset>모두 기본으로</button></div>`;
   anchor.after(box);
   const PV = { em: '그는 창밖을 보았다.', dlg: '"왔어?"', strong: '중요한 말', bq: '인용한 문장', h: '제목', code: 'code' };
@@ -6946,7 +6973,7 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
         <div class="xs-design">
           <div class="xs-tabs" role="tablist"><button type="button" role="tab" data-tab="tpl">템플릿</button><button type="button" role="tab" data-tab="font">글자</button><button type="button" role="tab" data-tab="lay">배치</button><button type="button" role="tab" data-tab="col">배경·색</button><button type="button" role="tab" data-tab="deco">사진</button><button type="button" role="tab" data-tab="orn">꾸밈</button><button type="button" role="tab" data-tab="paper">종이·정보</button><button type="button" role="tab" data-tab="bub">말풍선</button></div>
           <div class="xs-pn" data-p="tpl">
-          ${sec('sTpl', '템플릿', `<div id="xsMyTpl" class="xs-mytpl" hidden><div class="xs-mytpl-h">내 서식 <small>저장해 둔 서식 · 눌러서 불러오기</small></div><div class="xs-pgrid-in"></div></div><div class="xs-tpls" id="xsTpls"></div>`, true)}
+          ${sec('sTpl', '템플릿', `<div id="xsMyTpl" class="xs-mytpl" hidden><div class="xs-mytpl-h">내 서식 <small>저장해 둔 서식 · 눌러서 불러오기</small></div><div class="xs-pgrid-in xs-thgrid"></div></div><div class="xs-tpls" id="xsTpls"></div>`, true)}
           ${sec('sSave', '내 서식 (저장 · 불러오기)', `<div class="xs-row"><input id="xsPName" class="xs-input" placeholder="서식 이름"><button class="btn" type="button" data-xs="psave">현재 서식 저장</button></div><div id="xsPList" class="xs-plist"></div><div class="xs-hint">글 내용은 빼고 글꼴·색·배치·꾸밈만 저장돼요.</div>`)}
           </div>
           <div class="xs-pn" data-p="font" hidden>
@@ -7952,7 +7979,7 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
   function tplThumb(id) {
     if (thumbCache[id]) return thumbCache[id];
     try {
-      const C = mkCfg(id, { width: 1080 }), L = computeLayout(C, SAMPLE_BLOCKS()), k = 150 / L.W, c = document.createElement('canvas'); c.width = 150; c.height = Math.round(L.H * k);
+      const C = mkCfg(id, { width: 1080 }), L = computeLayout(C, SAMPLE_BLOCKS()), k = 300 / L.W, c = document.createElement('canvas'); c.width = 300; c.height = Math.round(L.H * k);
       paint(c.getContext('2d'), L, C, k); return (thumbCache[id] = c.toDataURL('image/png'));
     } catch (_) { return ''; }
   }
@@ -8002,13 +8029,14 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
   /* ---------- 서식(프리셋) · 보관함 ---------- */
   function renderPresets() {
     const box = q('#xsPList'); if (!box) return; const list = presets.get();
-    box.innerHTML = list.length ? `<div class="xs-pgrid">${list.map(p => `<div class="xs-pcard"><button type="button" class="xs-pthumb" data-preset="${esc(p.id)}" title="${esc(p.name)} 불러오기"><img alt="" src="${presetThumb(p)}"></button><div class="xs-pname"><span>${esc(p.name)}</span><button type="button" data-pdel="${esc(p.id)}" aria-label="${esc(p.name)} 삭제">×</button></div></div>`).join('')}</div>` : '<span class="xs-dim">저장한 서식이 아직 없어요.</span>';
-    const tp = q('#xsMyTpl'); if (tp) { tp.hidden = !list.length; q('.xs-pgrid-in', tp).innerHTML = list.map(p => `<button type="button" class="xs-pcard2" data-preset="${esc(p.id)}" title="${esc(p.name)} 불러오기"><img alt="" src="${presetThumb(p)}"><span>${esc(p.name)}</span></button>`).join(''); }
+    const card = (p, del) => `<div class="xs-pc"><button type="button" class="xs-th" data-preset="${esc(p.id)}" title="${esc(p.name)} 불러오기"><img alt="" src="${presetThumb(p)}"><span>${esc(p.name)}</span></button>${del ? `<button type="button" class="xs-pdel" data-pdel="${esc(p.id)}" aria-label="${esc(p.name)} 지우기" title="지우기">×</button>` : ''}</div>`;
+    box.innerHTML = list.length ? `<div class="xs-thgrid">${list.map(p => card(p, true)).join('')}</div>` : '<span class="xs-dim">저장한 서식이 아직 없어요.</span>';
+    const tp = q('#xsMyTpl'); if (tp) { tp.hidden = !list.length; q('.xs-pgrid-in', tp).innerHTML = list.map(p => card(p, false)).join(''); }
   }
   const pthumbs = {};
   function presetThumb(p) {
     const key = p.id + ':' + JSON.stringify(p.cfg).length; if (pthumbs[key]) return pthumbs[key];
-    try { const C = Object.assign({}, BASE, p.cfg, { width: 1080 }), L = computeLayout(C, SAMPLE_BLOCKS()), k = 180 / L.W, c = document.createElement('canvas'); c.width = 180; c.height = Math.max(40, Math.round(L.H * k)); PREVIEW = false; try { paint(c.getContext('2d'), L, C, k); } finally { PREVIEW = true; } return (pthumbs[key] = c.toDataURL('image/png')); } catch (_) { return ''; }
+    try { const C = Object.assign({}, BASE, p.cfg, { width: 1080 }), L = computeLayout(C, SAMPLE_BLOCKS()), k = 300 / L.W, c = document.createElement('canvas'); c.width = 300; c.height = Math.max(40, Math.round(L.H * k)); PREVIEW = false; try { paint(c.getContext('2d'), L, C, k); } finally { PREVIEW = true; } return (pthumbs[key] = c.toDataURL('image/png')); } catch (_) { return ''; }
   }
   function savePreset() {
     const name = q('#xsPName').value.trim() || ('서식 ' + (presets.get().length + 1)); const list = presets.get();
