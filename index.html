@@ -560,7 +560,7 @@ html[data-hud-align="center"] .rp-md-status.hud{margin-left:auto;margin-right:au
 .hud-turn{display:inline-flex;align-items:baseline;gap:.35em;white-space:nowrap}
 .hud-tt{display:none;font-size:.82em;color:var(--hud-mute);letter-spacing:.02em}
 html[data-hud-turn="label"] .hud-tt,html[data-hud-emoji="text"] .hud-tt{display:inline}
-.hud-tn{font-weight:700;letter-spacing:.01em}
+.hud-tn{font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .hud-when{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 0;color:var(--hud-ink)}
 .hud-dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--hud-mute);opacity:.6;margin:0 .7em;vertical-align:middle}
 .hud-s{white-space:nowrap;display:inline-flex;align-items:baseline;gap:.4em}
@@ -577,7 +577,7 @@ html[data-hud-emoji="mono"] .rp-md-status.hud .hud-i{filter:grayscale(1);opacity
 .hud-s .hud-t{color:var(--hud-mute)}
 .hud-bar{font-style:normal;color:var(--hud-line);margin:0 .5em}
 .hud-pips{display:inline-flex;gap:2px;margin-right:.6em;vertical-align:-.04em}
-.hud-pips i{display:block;width:.9em;height:.42em;border-radius:2px;background:var(--hud-ink)}
+.hud-pips i{display:block;width:.85em;height:.36em;border-radius:1px;background:var(--hud-ink)}
 .hud-pips i.off{background:var(--hud-line)}
 html[data-hud-pipacc="1"] .hud-pips i{background:var(--hud-acc)}
 html[data-hud-pipacc="1"] .hud-pips i.off{background:color-mix(in srgb,var(--hud-acc) 20%,transparent)}
@@ -586,69 +586,55 @@ html[data-hud-turn="badge"] .hud-tn{padding:.05em .55em;border:1px solid current
 .rp-md-status.hud .rp-md-status-tools{display:flex;gap:5px;margin:10px 0 0;padding:8px 0 0;border-top:1px dashed var(--hud-line);font-size:12px;font-family:inherit;letter-spacing:0}
 .rp-md-status.hud .rp-md-status-tools .btn{font-size:10px;min-height:24px;padding:2px 8px}
 
-/* ===== 1. 인덱스 카드 (기본) — 머리줄 + 가는 구분선 + 이름/내용 표 ===== */
-html[data-hud-theme="index"] .rp-md-status.hud{background:var(--hud-bg);border:1px solid var(--hud-line);border-radius:10px;padding:0;overflow:hidden;box-shadow:0 1px 2px rgba(20,24,30,.04)}
-html[data-hud-theme="index"] .hud-hd{padding:9px 14px;background:var(--hud-soft);border-bottom:1px solid var(--hud-line)}
-html[data-hud-theme="index"] .hud-tn{display:inline-block;padding:.08em .6em;border-radius:5px;background:var(--hud-ink);color:#fff;font-size:.86em;letter-spacing:.04em}
-html[data-hud-theme="index"][data-hud-turn="badge"] .hud-tn{background:none;color:var(--hud-ink)}
-html[data-hud-theme="index"] .hud-ls{padding:10px 14px 11px}
-html[data-hud-theme="index"] .hud-bottom .hud-ls{padding:11px 14px}
-html[data-hud-theme="index"] .rp-md-status-tools{margin:0;padding:7px 14px;border-top:1px solid var(--hud-line)}
+/* ===== 모양 =====
+   원칙: 장식 대신 간격 · 굵기 두 단계(400/600) · 색은 글자색과 흐린 글자색 · 포인트 색은 게이지와 턴에만 */
+html[data-hud-theme] .hud-tn{font-weight:600}
+html[data-hud-theme] .hud-hd{margin-bottom:calc(var(--hud-gap,3px) + 5px)}
 
-/* ===== 2. 칩 — 항목마다 알약 하나 ===== */
-html[data-hud-theme="chips"] .hud-hd{margin-bottom:8px}
-html[data-hud-theme="chips"] .hud-tn{font-size:1.05em}
+/* 1. 옅은 판 (기본) */
+html[data-hud-theme="soft"] .rp-md-status.hud{background:#F4F4F2;border-radius:12px;padding:13px 18px 14px}
+html[data-hud-theme="soft"] .rp-md-status-tools{border-top-color:#E4E4E0}
+
+/* 2. 테두리 카드 */
+html[data-hud-theme="index"] .rp-md-status.hud{border:1px solid var(--hud-line);border-radius:12px;padding:0}
+html[data-hud-theme="index"] .hud-hd{margin:0;padding:10px 16px;border-bottom:1px solid var(--hud-line)}
+html[data-hud-theme="index"] .hud-ls{padding:11px 16px 12px}
+html[data-hud-theme="index"] .rp-md-status-tools{margin:0;padding:8px 16px;border-top:1px solid var(--hud-line)}
+
+/* 3. 칩 */
 html[data-hud-theme="chips"] .hud-ls{display:flex;flex-wrap:wrap;gap:6px}
-html[data-hud-theme="chips"] .hud-l{display:inline-flex;align-items:baseline;gap:.45em;padding:.28em .8em;border-radius:999px;background:var(--hud-soft);border:1px solid var(--hud-line);max-width:100%}
-html[data-hud-theme="chips"] .hud-k{font-size:.9em}
-html[data-hud-theme="chips"] .hud-when .hud-s{padding:.2em .7em;border-radius:999px;border:1px solid var(--hud-line)}
-html[data-hud-theme="chips"] .hud-dot{display:none}
-html[data-hud-theme="chips"] .hud-when{gap:6px}
+html[data-hud-theme="chips"] .hud-l{display:inline-flex;align-items:baseline;gap:.45em;padding:.3em .85em;border-radius:999px;background:#F2F3F4;max-width:100%}
+html[data-hud-theme="chips"] .hud-dot{margin:0 .6em}
 
-/* ===== 3. 게임 HUD — 어두운 판 · 고정폭 · 영문 이름 · 모서리 눈금 ===== */
-html[data-hud-theme="hud"] .rp-md-status.hud{--hud-ink:#e8edf2;--hud-mute:#7f8b97;--hud-line:#2a333c;--hud-soft:#1a2128;--hud-acc:var(--hud-acc-u,#4fd1c5);
-  background:linear-gradient(180deg,#141a20,#0f1418);border:1px solid #26303a;border-radius:4px;padding:12px 16px 13px}
-html[data-hud-theme="hud"] .rp-md-status.hud::before,html[data-hud-theme="hud"] .rp-md-status.hud::after{content:'';position:absolute;width:9px;height:9px;border:1.5px solid var(--hud-acc)}
-html[data-hud-theme="hud"] .rp-md-status.hud::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-html[data-hud-theme="hud"] .rp-md-status.hud::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-html[data-hud-theme="hud"] .hud-hd{padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid var(--hud-line)}
-html[data-hud-theme="hud"] .hud-tn{color:var(--hud-acc)}
-html[data-hud-theme="hud"] .hud-tn::before{content:'['}html[data-hud-theme="hud"] .hud-tn::after{content:']'}
+/* 4. 다크 패널 */
+html[data-hud-theme="hud"] .rp-md-status.hud{--hud-ink:#E6E9ED;--hud-mute:#8B939C;--hud-line:#2B3138;--hud-acc:var(--hud-acc-u,#6FD3C8);background:#17191C;border-radius:12px;padding:14px 18px 15px}
 html[data-hud-theme="hud"] .hud-i,html[data-hud-theme="hud"] .hud-t{display:none!important}
-html[data-hud-theme="hud"] .hud-en{display:inline;font-size:.74em;letter-spacing:.14em;color:var(--hud-mute)}
-html[data-hud-theme="hud"] .hud-ls .hud-en{color:var(--hud-acc);opacity:.85}
-html[data-hud-theme="hud"] .hud-dot{background:var(--hud-acc)}
-html[data-hud-theme="hud"] .hud-pips i{background:var(--hud-acc);height:.5em;border-radius:1px}
-html[data-hud-theme="hud"] .hud-pips i.off{background:#27313a}
-html[data-hud-theme="hud"] .rp-md-status-tools .btn{background:#1a2128;color:#cfd6dd;border-color:#2a333c}
+html[data-hud-theme="hud"] .hud-en{display:inline;font-size:.72em;letter-spacing:.12em;color:var(--hud-mute)}
+html[data-hud-theme="hud"] .hud-tn{color:var(--hud-acc)}
+html[data-hud-theme="hud"] .hud-dot{background:var(--hud-line);opacity:1}
+html[data-hud-theme="hud"] .hud-pips i{background:var(--hud-acc)}
+html[data-hud-theme="hud"] .hud-pips i.off{background:#2E343B}
+html[data-hud-theme="hud"] .rp-md-status-tools .btn{background:#202328;color:#cfd6dd;border-color:#2B3138}
 
-/* ===== 4. 메모지 — 크림색 종이 · 왼쪽 여백선 · 마스킹 테이프 · 도장 턴 ===== */
-html[data-hud-theme="memo"] .rp-md-status.hud{--hud-ink:#3b342a;--hud-mute:#a09481;--hud-line:#e7decb;--hud-soft:#f6efe0;
-  background:#fdf9f0 linear-gradient(90deg,transparent 30px,#efc4bc 30px,#efc4bc 31px,transparent 31px);border:1px solid #ebe2ce;border-radius:2px;padding:16px 18px 14px 46px;margin-top:22px;box-shadow:0 1px 0 #f2eadb,0 4px 12px rgba(80,60,20,.07)}
-html[data-hud-theme="memo"] .rp-md-status.hud::before{content:'';position:absolute;top:-9px;left:50%;width:84px;height:18px;transform:translateX(-50%) rotate(-2deg);background:rgba(214,196,150,.55);box-shadow:0 1px 1px rgba(0,0,0,.04)}
-html[data-hud-theme="memo"] .hud-hd{margin-bottom:8px}
-html[data-hud-theme="memo"] .hud-ls{row-gap:calc(var(--hud-gap,3px) + 2px)}
-html[data-hud-theme="memo"] .hud-tn{display:inline-flex;align-items:center;justify-content:center;min-width:2.7em;height:2.7em;margin:-.3em .1em -.3em -.2em;border:1.5px solid #c9503f;border-radius:50%;color:#c9503f;font-size:.8em;transform:rotate(-8deg)}
+/* 5. 종이 */
+html[data-hud-theme="memo"] .rp-md-status.hud{--hud-ink:#3A342B;--hud-mute:#9C907D;--hud-line:#E8E0CF;background:#FAF7F0;border:1px solid #EDE6D6;border-radius:4px;padding:14px 18px 15px;font-family:var(--hud-ff-memo,var(--hud-ff,inherit))}
+html[data-hud-theme="memo"] .hud-tn{font-style:italic;font-family:"Noto Serif KR",Georgia,serif}
 
-/* ===== 5. 한 줄 요약 — 모든 항목을 글줄처럼 흘려 쓰기 ===== */
-html[data-hud-theme="inline"] .rp-md-status.hud{padding:8px 0;border-top:1px solid var(--hud-line);border-bottom:1px solid var(--hud-line);color:var(--hud-mute)}
-html[data-hud-theme="inline"] .hud-hd,html[data-hud-theme="inline"] .hud-ls,html[data-hud-theme="inline"] .hud-when{display:inline}
-html[data-hud-theme="inline"] .hud-l,html[data-hud-theme="inline"] .hud-s{display:inline}
+/* 6. 한 줄 요약 */
+html[data-hud-theme="inline"] .rp-md-status.hud{padding:9px 0;border-top:1px solid var(--hud-line);border-bottom:1px solid var(--hud-line);color:var(--hud-mute)}
+html[data-hud-theme="inline"] .hud-hd,html[data-hud-theme="inline"] .hud-ls,html[data-hud-theme="inline"] .hud-when,html[data-hud-theme="inline"] .hud-l,html[data-hud-theme="inline"] .hud-s{display:inline}
+html[data-hud-theme="inline"] .hud-hd{margin:0}
 html[data-hud-theme="inline"] .hud-turn{margin-right:.7em;color:var(--hud-ink)}
-html[data-hud-theme="inline"] .hud-hd+.hud-ls::before,html[data-hud-theme="inline"] .hud-l+.hud-l::before{content:'·';margin:0 .6em;color:var(--hud-line)}
-html[data-hud-theme="inline"] .hud-k{margin-right:.35em}
-html[data-hud-theme="inline"] .hud-s .hud-i,html[data-hud-theme="inline"] .hud-s .hud-t{margin-right:.35em}
+html[data-hud-theme="inline"] .hud-hd+.hud-ls::before,html[data-hud-theme="inline"] .hud-l+.hud-l::before{content:'·';margin:0 .6em;color:var(--hud-mute)}
+html[data-hud-theme="inline"] .hud-k,html[data-hud-theme="inline"] .hud-s .hud-i,html[data-hud-theme="inline"] .hud-s .hud-t{margin-right:.35em}
 html[data-hud-theme="inline"] .hud-v{color:var(--hud-ink)}
-html[data-hud-theme="inline"] .rp-md-status-tools{display:flex}
 
-/* ===== 6. 심플 선 ===== */
-html[data-hud-theme="line"] .rp-md-status.hud{padding:11px 2px;border-top:1px solid var(--hud-line);border-bottom:1px solid var(--hud-line)}
-html[data-hud-theme="line"] .hud-hd{margin-bottom:var(--hud-gap,3px)}
-html[data-hud-theme="line"] .writing-area>.rp-md-status.hud:first-child,html[data-hud-theme="line"] .rp-md-status.hud:first-child{border-top:0}
+/* 7. 위아래 선 */
+html[data-hud-theme="line"] .rp-md-status.hud{padding:12px 2px;border-top:1px solid var(--hud-line);border-bottom:1px solid var(--hud-line)}
+html[data-hud-theme="line"] .writing-area>.rp-md-status.hud:first-child{border-top:0;padding-top:4px}
 
-/* ===== 7. 왼쪽 색 막대 ===== */
-html[data-hud-theme="accent"] .rp-md-status.hud{border-left:3px solid var(--hud-acc);padding:4px 0 4px 14px}
-html[data-hud-theme="accent"] .hud-hd{margin-bottom:var(--hud-gap,3px)}
+/* 8. 왼쪽 막대 */
+html[data-hud-theme="accent"] .rp-md-status.hud{border-left:2px solid var(--hud-acc);border-radius:0;padding:3px 0 3px 16px}
 html[data-hud-theme="accent"] .hud-tn{color:var(--hud-acc)}
 html[data-hud-theme="accent"] .hud-pips i{background:var(--hud-acc)}
 html[data-hud-theme="accent"] .hud-pips i.off{background:color-mix(in srgb,var(--hud-acc) 20%,transparent)}
@@ -664,6 +650,7 @@ html[data-hud-theme="accent"] .hud-pips i.off{background:color-mix(in srgb,var(-
 .hud-set-grid small{font-weight:400;color:var(--muted,#656B73)}
 .hud-set-grid .hud-rg{display:flex;align-items:center;gap:8px}
 .hud-set-grid .hud-rg input[type=range]{flex:1;min-width:0}
+.hud-set-grid .hud-num{width:64px;height:28px;padding:0 6px;border:1px solid var(--line2,#D9DDE1);border-radius:6px;background:var(--paper,#fff);color:inherit;font:inherit;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
 .hud-set-grid .hud-rg output{min-width:3.4em;text-align:right;font-weight:500;font-size:12px;color:var(--muted,#656B73);font-variant-numeric:tabular-nums}
 .hud-set-grid select{width:100%}
 .hud-set-grid input[type=color]{width:44px;height:28px;padding:0;border:1px solid var(--line2,#D9DDE1);border-radius:4px;background:none}
@@ -1087,6 +1074,26 @@ body.cr-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 .xs-row-in{display:inline-flex;gap:8px;align-items:center;margin-left:8px}
 [data-cmf][hidden],[data-cmk][hidden]{display:none!important}
 .xs-stage{user-select:none;-webkit-user-select:none}
+/* 도구 줄 3: 문단 간격 */
+.xs-tb3{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;padding-top:7px;border-top:1px solid var(--xl,#e6e8eb)}
+.xs-tb3 .xs-sp{height:28px;border-radius:7px}
+.xs-tb3 .xs-sp em{padding:0 7px 0 9px;font-size:11.5px;color:#6b737c;border-right:1px solid var(--xl);height:26px;line-height:26px}
+.xs-tb3 .xs-sp button{height:26px;min-width:24px;font-size:14px}
+.xs-tb3 .xs-sp input{width:42px;height:26px;border-left:0;border-right:0;font-size:12.5px}
+.xs-tb3r{margin-left:auto;display:inline-flex;gap:2px}
+.xs-tb .xs-tlk{height:28px;min-width:0;padding:0 8px;border:0;background:none;font-size:12px;color:#5f6770;border-radius:6px}
+.xs-tb .xs-tlk:hover{background:#eef0f2;color:#1f2328}
+.xs-tbr .sep:last-child{display:none}
+@media (max-width:520px){.xs-tb .xs-tbr:not(.xs-dds):not(.xs-tb3){flex-wrap:nowrap;gap:0}.xs-tb .xs-tbr:not(.xs-dds):not(.xs-tb3) button{min-width:0;width:auto;flex:1 1 0;padding:0 2px}.xs-tb .xs-tbr .sep{margin:0 2px}.xs-tb3r{margin-left:0}}
+.xs-stkbar{gap:8px 10px;padding:10px 12px;border-radius:12px}
+.xs-stkbar b{font-weight:600;color:#3a3f45}
+.xs-stkbar button{height:26px;padding:0 9px;border:0;border-radius:6px;background:#F1F2F4;font-size:12px}
+.xs-stkbar button:hover{background:#E6E8EB}
+.xs-stkbar button.on{background:#25282C;color:#fff}
+.xs-stk-st{gap:3px;padding:2px;border-radius:8px;background:#F1F2F4}
+.xs-stk-st button{background:none}
+.xs-stk-st button.on{background:#fff;color:#1f2328;box-shadow:0 0 0 1px #DADDE1}
+.xs-stkbar button.dg{background:none;color:#b42318}
 /* ===== 발췌 · 모드 전환 + 자유 배치 ===== */
 .xs-top{flex-wrap:wrap;gap:10px}
 .xs-mode{display:inline-flex;border:1px solid var(--xl);border-radius:8px;overflow:hidden;margin-right:auto;margin-left:12px}
@@ -1390,6 +1397,19 @@ html.lg-wide .rp-md-status.hud{font-size:calc(var(--hud-fs,13px) * var(--lg-fs,1
 /* 가로 넘침은 자르되 스크롤 상자를 만들지 않게 (위쪽 바·서식 막대가 화면에 붙어 따라오도록) */
 html,body{overflow-x:clip!important}
 body:not(.fx-lock):not(.tfx-lock){overflow-y:visible!important}
+/* 로그 글자 크기 (제한 없음) */
+.fs-ctl{display:inline-flex;align-items:center;height:30px;border:1px solid var(--line2,#D9DDE1);border-radius:8px;overflow:hidden;background:var(--paper,#fff)}
+.fs-ctl button{width:28px;height:28px;border:0;background:none;color:inherit;font-size:14px;cursor:pointer}
+.fs-ctl button:hover{background:var(--wash,#F1F2F3)}
+.fs-ctl input{width:52px;height:28px;border:0;border-left:1px solid var(--line2,#D9DDE1);text-align:right;padding:0 2px;font:inherit;font-size:12.5px;background:none;color:inherit;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+.fs-ctl input::-webkit-inner-spin-button{-webkit-appearance:none}
+.fs-ctl span{padding:0 6px 0 3px;font-size:11px;color:var(--muted,#80868d);border-right:1px solid var(--line2,#D9DDE1);height:28px;line-height:28px}
+.fs-pre{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.fs-pre button{min-width:30px;height:24px;padding:0 6px;border:1px solid var(--line,#E6E8EB);border-radius:6px;background:var(--paper,#fff);color:inherit;font-size:11px;cursor:pointer;font-variant-numeric:tabular-nums}
+.fs-pre button:hover{border-color:var(--line2,#D9DDE1);background:var(--wash,#F1F2F3)}
+.fs-pre{grid-column:1/-1}
+/* 글 쓰는 칸 자체에는 포커스 테두리를 그리지 않음 (커서로 충분) */
+.writing-area[contenteditable=true]:focus-visible,.xs-ed:focus-visible,.cr-room [contenteditable=true]:focus-visible{outline:none}
 </style>
 </head>
 <body>
@@ -4575,11 +4595,11 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
   const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
   const root = document.documentElement;
   const FONTS = { inherit: 'inherit', sans: 'system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif', serif: '"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",serif', mono: 'ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding","Noto Sans KR",monospace' };
-  const DEF = { theme: 'index', emoji: 'color', size: 13, lh: 1.7, gap: 3, font: 'inherit', ls: 0, acc: '#3b5bdb', pipacc: '0', width: 'full', align: 'left', turn: 'plain' };
+  const DEF = { theme: 'soft', emoji: 'color', size: 13, lh: 1.7, gap: 3, font: 'inherit', ls: 0, acc: '#3b5bdb', pipacc: '0', width: 'full', align: 'left', turn: 'plain' };
   const KEY = { theme: 'archiveHudTheme', emoji: 'archiveHudEmoji', size: 'archiveHudSize', lh: 'archiveHudLh', gap: 'archiveHudGap', font: 'archiveHudFont', ls: 'archiveHudLs', acc: 'archiveHudAcc', pipacc: 'archiveHudPipAcc', width: 'archiveHudWidth', align: 'archiveHudAlign', turn: 'archiveHudTurn' };
   const H = {}; Object.keys(DEF).forEach(k => { H[k] = store.get(KEY[k], DEF[k]); }); ['size', 'lh', 'gap', 'ls'].forEach(k => { H[k] = +H[k]; if (!isFinite(H[k])) H[k] = DEF[k]; });
-  H.theme = ({ card: 'index', paper: 'memo', dark: 'hud', plain: 'line' })[H.theme] || H.theme; if (!['index', 'chips', 'hud', 'memo', 'inline', 'line', 'accent'].includes(H.theme)) H.theme = 'index';
-  function vars() { return { '--hud-fs': H.size + 'px', '--hud-lh': H.lh, '--hud-gap': H.gap + 'px', '--hud-ff': H.font === 'inherit' && H.theme === 'hud' ? FONTS.mono : (FONTS[H.font] || 'inherit'), '--hud-ls': H.ls + 'em', '--hud-acc-u': H.theme === 'hud' && H.acc === DEF.acc ? '#4fd1c5' : H.acc, '--hud-max': H.width === 'narrow' ? '560px' : H.width === 'mid' ? '720px' : '100%' }; }
+  H.theme = ({ card: 'index', paper: 'memo', dark: 'hud', plain: 'line' })[H.theme] || H.theme; if (!['soft', 'index', 'chips', 'hud', 'memo', 'inline', 'line', 'accent'].includes(H.theme)) H.theme = 'soft';
+  function vars() { return { '--hud-fs': H.size + 'px', '--hud-lh': H.lh, '--hud-gap': H.gap + 'px', '--hud-ff': H.font === 'inherit' && H.theme === 'hud' ? FONTS.mono : (FONTS[H.font] || 'inherit'), '--hud-ls': H.ls + 'em', '--hud-acc-u': H.theme === 'hud' && H.acc === DEF.acc ? '#6FD3C8' : H.acc, '--hud-max': H.width === 'narrow' ? '560px' : H.width === 'mid' ? '720px' : '100%' }; }
   function apply() {
     const v = vars(); Object.entries(v).forEach(([k, x]) => root.style.setProperty(k, x));
     root.setAttribute('data-hud-theme', H.theme);
@@ -4587,7 +4607,7 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
   }
   apply();
   /* 로그를 HTML 로 내보낼 때 상태창 모양도 같이 */
-  const HUD_CSS = "/* ===== \uc0c1\ud0dc\ucc3d (HUD) v32 =====\n   \uad6c\uc870: .hud-hd(\ud134 \u00b7 \ub0a0\uc9dc \u00b7 \uc2dc\uac04) + .hud-ls(\ud56d\ubaa9 \uc904\ub4e4: .hud-k \uc774\ub984\uce78 / .hud-v \ub0b4\uc6a9)\n   \ubaa8\uc591\uc740 html[data-hud-theme] \ub85c \ubc14\ub010\ub2e4. \uae30\ubcf8 = \uc778\ub371\uc2a4 \uce74\ub4dc */\n.rp-md-status.hud{\n  --hud-ink:#24272b;--hud-mute:#8a9098;--hud-line:#e6e8eb;--hud-soft:#f6f7f8;--hud-acc:var(--hud-acc-u,#3b5bdb);--hud-bg:#fff;\n  position:relative;display:block;box-sizing:border-box;max-width:var(--hud-max,100%);margin:14px 0 26px;padding:0;\n  border:0;border-radius:0;background:none;color:var(--hud-ink);\n  font-family:var(--hud-ff,inherit);font-size:var(--hud-fs,13px);line-height:var(--hud-lh,1.7);letter-spacing:var(--hud-ls,0);font-variant-numeric:tabular-nums}\n.rp-md-status.hud *{box-sizing:border-box}\nhtml[data-hud-align=\"center\"] .rp-md-status.hud{margin-left:auto;margin-right:auto}\n/* --- \uacf5\ud1b5 \ubd80\ud488 --- */\n.hud-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}\n.hud-turn{display:inline-flex;align-items:baseline;gap:.35em;white-space:nowrap}\n.hud-tt{display:none;font-size:.82em;color:var(--hud-mute);letter-spacing:.02em}\nhtml[data-hud-turn=\"label\"] .hud-tt,html[data-hud-emoji=\"text\"] .hud-tt{display:inline}\n.hud-tn{font-weight:700;letter-spacing:.01em}\n.hud-when{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 0;color:var(--hud-ink)}\n.hud-dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--hud-mute);opacity:.6;margin:0 .7em;vertical-align:middle}\n.hud-s{white-space:nowrap;display:inline-flex;align-items:baseline;gap:.4em}\n.hud-ls{display:grid;grid-template-columns:var(--hud-kw,auto) minmax(0,1fr);column-gap:1em;row-gap:var(--hud-gap,3px);align-items:baseline}\n.hud-l{display:contents}\n.hud-k{display:inline-flex;align-items:baseline;gap:.35em;color:var(--hud-mute);white-space:nowrap;font-size:.92em}\n.hud-v{min-width:0;overflow-wrap:anywhere;word-break:keep-all}\n.hud-t,.hud-en{display:none}\n.hud-i{font-style:normal}\nhtml[data-hud-emoji=\"text\"] .hud-i{display:none}\nhtml[data-hud-emoji=\"text\"] .hud-t,html[data-hud-emoji=\"both\"] .hud-t{display:inline}\nhtml[data-hud-emoji=\"mono\"] .rp-md-status.hud .hud-i{filter:grayscale(1);opacity:.75}\n.hud-when .hud-k,.hud-when .hud-t{font-size:.92em}\n.hud-s .hud-t{color:var(--hud-mute)}\n.hud-bar{font-style:normal;color:var(--hud-line);margin:0 .5em}\n.hud-pips{display:inline-flex;gap:2px;margin-right:.6em;vertical-align:-.04em}\n.hud-pips i{display:block;width:.9em;height:.42em;border-radius:2px;background:var(--hud-ink)}\n.hud-pips i.off{background:var(--hud-line)}\nhtml[data-hud-pipacc=\"1\"] .hud-pips i{background:var(--hud-acc)}\nhtml[data-hud-pipacc=\"1\"] .hud-pips i.off{background:color-mix(in srgb,var(--hud-acc) 20%,transparent)}\nhtml[data-hud-turn=\"badge\"] .hud-tn{padding:.05em .55em;border:1px solid currentColor;border-radius:4px;font-size:.9em}\n/* \ud3b8\uc9d1\uae30 \uc548 \uace0\uce58\uae30 \ub3c4\uad6c */\n.rp-md-status.hud .rp-md-status-tools{display:flex;gap:5px;margin:10px 0 0;padding:8px 0 0;border-top:1px dashed var(--hud-line);font-size:12px;font-family:inherit;letter-spacing:0}\n.rp-md-status.hud .rp-md-status-tools .btn{font-size:10px;min-height:24px;padding:2px 8px}\n\n/* ===== 1. \uc778\ub371\uc2a4 \uce74\ub4dc (\uae30\ubcf8) \u2014 \uba38\ub9ac\uc904 + \uac00\ub294 \uad6c\ubd84\uc120 + \uc774\ub984/\ub0b4\uc6a9 \ud45c ===== */\nhtml[data-hud-theme=\"index\"] .rp-md-status.hud{background:var(--hud-bg);border:1px solid var(--hud-line);border-radius:10px;padding:0;overflow:hidden;box-shadow:0 1px 2px rgba(20,24,30,.04)}\nhtml[data-hud-theme=\"index\"] .hud-hd{padding:9px 14px;background:var(--hud-soft);border-bottom:1px solid var(--hud-line)}\nhtml[data-hud-theme=\"index\"] .hud-tn{display:inline-block;padding:.08em .6em;border-radius:5px;background:var(--hud-ink);color:#fff;font-size:.86em;letter-spacing:.04em}\nhtml[data-hud-theme=\"index\"][data-hud-turn=\"badge\"] .hud-tn{background:none;color:var(--hud-ink)}\nhtml[data-hud-theme=\"index\"] .hud-ls{padding:10px 14px 11px}\nhtml[data-hud-theme=\"index\"] .hud-bottom .hud-ls{padding:11px 14px}\nhtml[data-hud-theme=\"index\"] .rp-md-status-tools{margin:0;padding:7px 14px;border-top:1px solid var(--hud-line)}\n\n/* ===== 2. \uce69 \u2014 \ud56d\ubaa9\ub9c8\ub2e4 \uc54c\uc57d \ud558\ub098 ===== */\nhtml[data-hud-theme=\"chips\"] .hud-hd{margin-bottom:8px}\nhtml[data-hud-theme=\"chips\"] .hud-tn{font-size:1.05em}\nhtml[data-hud-theme=\"chips\"] .hud-ls{display:flex;flex-wrap:wrap;gap:6px}\nhtml[data-hud-theme=\"chips\"] .hud-l{display:inline-flex;align-items:baseline;gap:.45em;padding:.28em .8em;border-radius:999px;background:var(--hud-soft);border:1px solid var(--hud-line);max-width:100%}\nhtml[data-hud-theme=\"chips\"] .hud-k{font-size:.9em}\nhtml[data-hud-theme=\"chips\"] .hud-when .hud-s{padding:.2em .7em;border-radius:999px;border:1px solid var(--hud-line)}\nhtml[data-hud-theme=\"chips\"] .hud-dot{display:none}\nhtml[data-hud-theme=\"chips\"] .hud-when{gap:6px}\n\n/* ===== 3. \uac8c\uc784 HUD \u2014 \uc5b4\ub450\uc6b4 \ud310 \u00b7 \uace0\uc815\ud3ed \u00b7 \uc601\ubb38 \uc774\ub984 \u00b7 \ubaa8\uc11c\ub9ac \ub208\uae08 ===== */\nhtml[data-hud-theme=\"hud\"] .rp-md-status.hud{--hud-ink:#e8edf2;--hud-mute:#7f8b97;--hud-line:#2a333c;--hud-soft:#1a2128;--hud-acc:var(--hud-acc-u,#4fd1c5);\n  background:linear-gradient(180deg,#141a20,#0f1418);border:1px solid #26303a;border-radius:4px;padding:12px 16px 13px}\nhtml[data-hud-theme=\"hud\"] .rp-md-status.hud::before,html[data-hud-theme=\"hud\"] .rp-md-status.hud::after{content:'';position:absolute;width:9px;height:9px;border:1.5px solid var(--hud-acc)}\nhtml[data-hud-theme=\"hud\"] .rp-md-status.hud::before{top:-1px;left:-1px;border-right:0;border-bottom:0}\nhtml[data-hud-theme=\"hud\"] .rp-md-status.hud::after{bottom:-1px;right:-1px;border-left:0;border-top:0}\nhtml[data-hud-theme=\"hud\"] .hud-hd{padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid var(--hud-line)}\nhtml[data-hud-theme=\"hud\"] .hud-tn{color:var(--hud-acc)}\nhtml[data-hud-theme=\"hud\"] .hud-tn::before{content:'['}html[data-hud-theme=\"hud\"] .hud-tn::after{content:']'}\nhtml[data-hud-theme=\"hud\"] .hud-i,html[data-hud-theme=\"hud\"] .hud-t{display:none!important}\nhtml[data-hud-theme=\"hud\"] .hud-en{display:inline;font-size:.74em;letter-spacing:.14em;color:var(--hud-mute)}\nhtml[data-hud-theme=\"hud\"] .hud-ls .hud-en{color:var(--hud-acc);opacity:.85}\nhtml[data-hud-theme=\"hud\"] .hud-dot{background:var(--hud-acc)}\nhtml[data-hud-theme=\"hud\"] .hud-pips i{background:var(--hud-acc);height:.5em;border-radius:1px}\nhtml[data-hud-theme=\"hud\"] .hud-pips i.off{background:#27313a}\nhtml[data-hud-theme=\"hud\"] .rp-md-status-tools .btn{background:#1a2128;color:#cfd6dd;border-color:#2a333c}\n\n/* ===== 4. \uba54\ubaa8\uc9c0 \u2014 \ud06c\ub9bc\uc0c9 \uc885\uc774 \u00b7 \uc67c\ucabd \uc5ec\ubc31\uc120 \u00b7 \ub9c8\uc2a4\ud0b9 \ud14c\uc774\ud504 \u00b7 \ub3c4\uc7a5 \ud134 ===== */\nhtml[data-hud-theme=\"memo\"] .rp-md-status.hud{--hud-ink:#3b342a;--hud-mute:#a09481;--hud-line:#e7decb;--hud-soft:#f6efe0;\n  background:#fdf9f0 linear-gradient(90deg,transparent 30px,#efc4bc 30px,#efc4bc 31px,transparent 31px);border:1px solid #ebe2ce;border-radius:2px;padding:16px 18px 14px 46px;margin-top:22px;box-shadow:0 1px 0 #f2eadb,0 4px 12px rgba(80,60,20,.07)}\nhtml[data-hud-theme=\"memo\"] .rp-md-status.hud::before{content:'';position:absolute;top:-9px;left:50%;width:84px;height:18px;transform:translateX(-50%) rotate(-2deg);background:rgba(214,196,150,.55);box-shadow:0 1px 1px rgba(0,0,0,.04)}\nhtml[data-hud-theme=\"memo\"] .hud-hd{margin-bottom:8px}\nhtml[data-hud-theme=\"memo\"] .hud-ls{row-gap:calc(var(--hud-gap,3px) + 2px)}\nhtml[data-hud-theme=\"memo\"] .hud-tn{display:inline-flex;align-items:center;justify-content:center;min-width:2.7em;height:2.7em;margin:-.3em .1em -.3em -.2em;border:1.5px solid #c9503f;border-radius:50%;color:#c9503f;font-size:.8em;transform:rotate(-8deg)}\n\n/* ===== 5. \ud55c \uc904 \uc694\uc57d \u2014 \ubaa8\ub4e0 \ud56d\ubaa9\uc744 \uae00\uc904\ucc98\ub7fc \ud758\ub824 \uc4f0\uae30 ===== */\nhtml[data-hud-theme=\"inline\"] .rp-md-status.hud{padding:8px 0;border-top:1px solid var(--hud-line);border-bottom:1px solid var(--hud-line);color:var(--hud-mute)}\nhtml[data-hud-theme=\"inline\"] .hud-hd,html[data-hud-theme=\"inline\"] .hud-ls,html[data-hud-theme=\"inline\"] .hud-when{display:inline}\nhtml[data-hud-theme=\"inline\"] .hud-l,html[data-hud-theme=\"inline\"] .hud-s{display:inline}\nhtml[data-hud-theme=\"inline\"] .hud-turn{margin-right:.7em;color:var(--hud-ink)}\nhtml[data-hud-theme=\"inline\"] .hud-hd+.hud-ls::before,html[data-hud-theme=\"inline\"] .hud-l+.hud-l::before{content:'\u00b7';margin:0 .6em;color:var(--hud-line)}\nhtml[data-hud-theme=\"inline\"] .hud-k{margin-right:.35em}\nhtml[data-hud-theme=\"inline\"] .hud-s .hud-i,html[data-hud-theme=\"inline\"] .hud-s .hud-t{margin-right:.35em}\nhtml[data-hud-theme=\"inline\"] .hud-v{color:var(--hud-ink)}\nhtml[data-hud-theme=\"inline\"] .rp-md-status-tools{display:flex}\n\n/* ===== 6. \uc2ec\ud50c \uc120 ===== */\nhtml[data-hud-theme=\"line\"] .rp-md-status.hud{padding:11px 2px;border-top:1px solid var(--hud-line);border-bottom:1px solid var(--hud-line)}\nhtml[data-hud-theme=\"line\"] .hud-hd{margin-bottom:var(--hud-gap,3px)}\nhtml[data-hud-theme=\"line\"] .writing-area>.rp-md-status.hud:first-child,html[data-hud-theme=\"line\"] .rp-md-status.hud:first-child{border-top:0}\n\n/* ===== 7. \uc67c\ucabd \uc0c9 \ub9c9\ub300 ===== */\nhtml[data-hud-theme=\"accent\"] .rp-md-status.hud{border-left:3px solid var(--hud-acc);padding:4px 0 4px 14px}\nhtml[data-hud-theme=\"accent\"] .hud-hd{margin-bottom:var(--hud-gap,3px)}\nhtml[data-hud-theme=\"accent\"] .hud-tn{color:var(--hud-acc)}\nhtml[data-hud-theme=\"accent\"] .hud-pips i{background:var(--hud-acc)}\nhtml[data-hud-theme=\"accent\"] .hud-pips i.off{background:color-mix(in srgb,var(--hud-acc) 20%,transparent)}\n\n";
+  const HUD_CSS = "/* ===== \uc0c1\ud0dc\ucc3d (HUD) v32 =====\n   \uad6c\uc870: .hud-hd(\ud134 \u00b7 \ub0a0\uc9dc \u00b7 \uc2dc\uac04) + .hud-ls(\ud56d\ubaa9 \uc904\ub4e4: .hud-k \uc774\ub984\uce78 / .hud-v \ub0b4\uc6a9)\n   \ubaa8\uc591\uc740 html[data-hud-theme] \ub85c \ubc14\ub010\ub2e4. \uae30\ubcf8 = \uc778\ub371\uc2a4 \uce74\ub4dc */\n.rp-md-status.hud{\n  --hud-ink:#24272b;--hud-mute:#8a9098;--hud-line:#e6e8eb;--hud-soft:#f6f7f8;--hud-acc:var(--hud-acc-u,#3b5bdb);--hud-bg:#fff;\n  position:relative;display:block;box-sizing:border-box;max-width:var(--hud-max,100%);margin:14px 0 26px;padding:0;\n  border:0;border-radius:0;background:none;color:var(--hud-ink);\n  font-family:var(--hud-ff,inherit);font-size:var(--hud-fs,13px);line-height:var(--hud-lh,1.7);letter-spacing:var(--hud-ls,0);font-variant-numeric:tabular-nums}\n.rp-md-status.hud *{box-sizing:border-box}\nhtml[data-hud-align=\"center\"] .rp-md-status.hud{margin-left:auto;margin-right:auto}\n/* --- \uacf5\ud1b5 \ubd80\ud488 --- */\n.hud-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}\n.hud-turn{display:inline-flex;align-items:baseline;gap:.35em;white-space:nowrap}\n.hud-tt{display:none;font-size:.82em;color:var(--hud-mute);letter-spacing:.02em}\nhtml[data-hud-turn=\"label\"] .hud-tt,html[data-hud-emoji=\"text\"] .hud-tt{display:inline}\n.hud-tn{font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums}\n.hud-when{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 0;color:var(--hud-ink)}\n.hud-dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--hud-mute);opacity:.6;margin:0 .7em;vertical-align:middle}\n.hud-s{white-space:nowrap;display:inline-flex;align-items:baseline;gap:.4em}\n.hud-ls{display:grid;grid-template-columns:var(--hud-kw,auto) minmax(0,1fr);column-gap:1em;row-gap:var(--hud-gap,3px);align-items:baseline}\n.hud-l{display:contents}\n.hud-k{display:inline-flex;align-items:baseline;gap:.35em;color:var(--hud-mute);white-space:nowrap;font-size:.92em}\n.hud-v{min-width:0;overflow-wrap:anywhere;word-break:keep-all}\n.hud-t,.hud-en{display:none}\n.hud-i{font-style:normal}\nhtml[data-hud-emoji=\"text\"] .hud-i{display:none}\nhtml[data-hud-emoji=\"text\"] .hud-t,html[data-hud-emoji=\"both\"] .hud-t{display:inline}\nhtml[data-hud-emoji=\"mono\"] .rp-md-status.hud .hud-i{filter:grayscale(1);opacity:.75}\n.hud-when .hud-k,.hud-when .hud-t{font-size:.92em}\n.hud-s .hud-t{color:var(--hud-mute)}\n.hud-bar{font-style:normal;color:var(--hud-line);margin:0 .5em}\n.hud-pips{display:inline-flex;gap:2px;margin-right:.6em;vertical-align:-.04em}\n.hud-pips i{display:block;width:.85em;height:.36em;border-radius:1px;background:var(--hud-ink)}\n.hud-pips i.off{background:var(--hud-line)}\nhtml[data-hud-pipacc=\"1\"] .hud-pips i{background:var(--hud-acc)}\nhtml[data-hud-pipacc=\"1\"] .hud-pips i.off{background:color-mix(in srgb,var(--hud-acc) 20%,transparent)}\nhtml[data-hud-turn=\"badge\"] .hud-tn{padding:.05em .55em;border:1px solid currentColor;border-radius:4px;font-size:.9em}\n/* \ud3b8\uc9d1\uae30 \uc548 \uace0\uce58\uae30 \ub3c4\uad6c */\n.rp-md-status.hud .rp-md-status-tools{display:flex;gap:5px;margin:10px 0 0;padding:8px 0 0;border-top:1px dashed var(--hud-line);font-size:12px;font-family:inherit;letter-spacing:0}\n.rp-md-status.hud .rp-md-status-tools .btn{font-size:10px;min-height:24px;padding:2px 8px}\n\n/* ===== \ubaa8\uc591 =====\n   \uc6d0\uce59: \uc7a5\uc2dd \ub300\uc2e0 \uac04\uaca9 \u00b7 \uad75\uae30 \ub450 \ub2e8\uacc4(400/600) \u00b7 \uc0c9\uc740 \uae00\uc790\uc0c9\uacfc \ud750\ub9b0 \uae00\uc790\uc0c9 \u00b7 \ud3ec\uc778\ud2b8 \uc0c9\uc740 \uac8c\uc774\uc9c0\uc640 \ud134\uc5d0\ub9cc */\nhtml[data-hud-theme] .hud-tn{font-weight:600}\nhtml[data-hud-theme] .hud-hd{margin-bottom:calc(var(--hud-gap,3px) + 5px)}\n\n/* 1. \uc605\uc740 \ud310 (\uae30\ubcf8) */\nhtml[data-hud-theme=\"soft\"] .rp-md-status.hud{background:#F4F4F2;border-radius:12px;padding:13px 18px 14px}\nhtml[data-hud-theme=\"soft\"] .rp-md-status-tools{border-top-color:#E4E4E0}\n\n/* 2. \ud14c\ub450\ub9ac \uce74\ub4dc */\nhtml[data-hud-theme=\"index\"] .rp-md-status.hud{border:1px solid var(--hud-line);border-radius:12px;padding:0}\nhtml[data-hud-theme=\"index\"] .hud-hd{margin:0;padding:10px 16px;border-bottom:1px solid var(--hud-line)}\nhtml[data-hud-theme=\"index\"] .hud-ls{padding:11px 16px 12px}\nhtml[data-hud-theme=\"index\"] .rp-md-status-tools{margin:0;padding:8px 16px;border-top:1px solid var(--hud-line)}\n\n/* 3. \uce69 */\nhtml[data-hud-theme=\"chips\"] .hud-ls{display:flex;flex-wrap:wrap;gap:6px}\nhtml[data-hud-theme=\"chips\"] .hud-l{display:inline-flex;align-items:baseline;gap:.45em;padding:.3em .85em;border-radius:999px;background:#F2F3F4;max-width:100%}\nhtml[data-hud-theme=\"chips\"] .hud-dot{margin:0 .6em}\n\n/* 4. \ub2e4\ud06c \ud328\ub110 */\nhtml[data-hud-theme=\"hud\"] .rp-md-status.hud{--hud-ink:#E6E9ED;--hud-mute:#8B939C;--hud-line:#2B3138;--hud-acc:var(--hud-acc-u,#6FD3C8);background:#17191C;border-radius:12px;padding:14px 18px 15px}\nhtml[data-hud-theme=\"hud\"] .hud-i,html[data-hud-theme=\"hud\"] .hud-t{display:none!important}\nhtml[data-hud-theme=\"hud\"] .hud-en{display:inline;font-size:.72em;letter-spacing:.12em;color:var(--hud-mute)}\nhtml[data-hud-theme=\"hud\"] .hud-tn{color:var(--hud-acc)}\nhtml[data-hud-theme=\"hud\"] .hud-dot{background:var(--hud-line);opacity:1}\nhtml[data-hud-theme=\"hud\"] .hud-pips i{background:var(--hud-acc)}\nhtml[data-hud-theme=\"hud\"] .hud-pips i.off{background:#2E343B}\nhtml[data-hud-theme=\"hud\"] .rp-md-status-tools .btn{background:#202328;color:#cfd6dd;border-color:#2B3138}\n\n/* 5. \uc885\uc774 */\nhtml[data-hud-theme=\"memo\"] .rp-md-status.hud{--hud-ink:#3A342B;--hud-mute:#9C907D;--hud-line:#E8E0CF;background:#FAF7F0;border:1px solid #EDE6D6;border-radius:4px;padding:14px 18px 15px;font-family:var(--hud-ff-memo,var(--hud-ff,inherit))}\nhtml[data-hud-theme=\"memo\"] .hud-tn{font-style:italic;font-family:\"Noto Serif KR\",Georgia,serif}\n\n/* 6. \ud55c \uc904 \uc694\uc57d */\nhtml[data-hud-theme=\"inline\"] .rp-md-status.hud{padding:9px 0;border-top:1px solid var(--hud-line);border-bottom:1px solid var(--hud-line);color:var(--hud-mute)}\nhtml[data-hud-theme=\"inline\"] .hud-hd,html[data-hud-theme=\"inline\"] .hud-ls,html[data-hud-theme=\"inline\"] .hud-when,html[data-hud-theme=\"inline\"] .hud-l,html[data-hud-theme=\"inline\"] .hud-s{display:inline}\nhtml[data-hud-theme=\"inline\"] .hud-hd{margin:0}\nhtml[data-hud-theme=\"inline\"] .hud-turn{margin-right:.7em;color:var(--hud-ink)}\nhtml[data-hud-theme=\"inline\"] .hud-hd+.hud-ls::before,html[data-hud-theme=\"inline\"] .hud-l+.hud-l::before{content:'\u00b7';margin:0 .6em;color:var(--hud-mute)}\nhtml[data-hud-theme=\"inline\"] .hud-k,html[data-hud-theme=\"inline\"] .hud-s .hud-i,html[data-hud-theme=\"inline\"] .hud-s .hud-t{margin-right:.35em}\nhtml[data-hud-theme=\"inline\"] .hud-v{color:var(--hud-ink)}\n\n/* 7. \uc704\uc544\ub798 \uc120 */\nhtml[data-hud-theme=\"line\"] .rp-md-status.hud{padding:12px 2px;border-top:1px solid var(--hud-line);border-bottom:1px solid var(--hud-line)}\nhtml[data-hud-theme=\"line\"] .writing-area>.rp-md-status.hud:first-child{border-top:0;padding-top:4px}\n\n/* 8. \uc67c\ucabd \ub9c9\ub300 */\nhtml[data-hud-theme=\"accent\"] .rp-md-status.hud{border-left:2px solid var(--hud-acc);border-radius:0;padding:3px 0 3px 16px}\nhtml[data-hud-theme=\"accent\"] .hud-tn{color:var(--hud-acc)}\nhtml[data-hud-theme=\"accent\"] .hud-pips i{background:var(--hud-acc)}\nhtml[data-hud-theme=\"accent\"] .hud-pips i.off{background:color-mix(in srgb,var(--hud-acc) 20%,transparent)}\n\n";
   window.hudExportCss = html => {
     if (!/rp-md-status|hud-l1|hud-row/.test(String(html || ''))) return '';
     const v = vars(), attrs = { 'data-hud-theme': H.theme, 'data-hud-emoji': H.emoji, 'data-hud-pipacc': H.pipacc, 'data-hud-align': H.align, 'data-hud-turn': H.turn };
@@ -4603,12 +4623,12 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
     const SAMPLE_T = '[ T(12) | 🗓2026.12.02(수) | ⏰PM 4:20 | ☀️맑음, 바람 약함 | 📝옥상에서 마주친 장면 | 📍학교 본관 옥상 ]';
     const SAMPLE_B = '[👕:교복 셔츠, 넥타이 느슨하게]\n[💞:■■■□□ 호감 | 경계 조금 풀림]\n[📱:체육관 뒤에서 누가 싸웠다는 소문]';
     const sel = (k, label, opts) => `<label>${label}<select class="select" data-h="${k}">${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`;
-    const rng = (k, label, min, max, step) => `<label>${label}<span class="hud-rg"><input type="range" data-h="${k}" min="${min}" max="${max}" step="${step}"><output data-ho="${k}"></output></span></label>`;
+    const rng = (k, label, min, max, step) => `<label>${label}<span class="hud-rg"><input type="range" data-h="${k}" min="${min}" max="${max}" step="${step}"><input type="number" class="hud-num" data-h="${k}" step="${step}" inputmode="decimal"></span></label>`;
     box.innerHTML = `<div class="hud-set-prev"><section class="rp-md-status" data-status-part="top" data-status-source="${encodeURIComponent(SAMPLE_T)}"></section><p>바람이 불었다. 그는 난간에 기대 있었다.</p><section class="rp-md-status" data-status-part="bottom" data-status-source="${encodeURIComponent(SAMPLE_B)}"></section></div>
       <div class="hud-set-grid">
-        ${sel('theme', '모양', [['index', '인덱스 카드'], ['chips', '칩 (알약 모양)'], ['hud', '게임 HUD'], ['memo', '메모지'], ['inline', '한 줄 요약'], ['line', '심플 선'], ['accent', '왼쪽 색 막대']])}
+        ${sel('theme', '모양', [['soft', '옅은 판'], ['index', '테두리 카드'], ['line', '위아래 선'], ['chips', '칩'], ['inline', '한 줄 요약'], ['accent', '왼쪽 막대'], ['memo', '종이'], ['hud', '다크 패널']])}
         ${sel('emoji', '항목 표시', [['color', '이모지'], ['mono', '이모지 흑백'], ['text', '글자 (날씨 · 장면 …)'], ['both', '이모지 + 글자']])}
-        ${rng('size', '글자 크기', 10, 22, 0.5)}
+        ${rng('size', '글자 크기', 8, 40, 0.5)}
         ${rng('lh', '줄 높이', 1.2, 2.4, 0.05)}
         ${rng('gap', '줄 사이 간격', 0, 14, 1)}
         ${rng('ls', '자간', -0.05, 0.12, 0.01)}
@@ -4625,8 +4645,8 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
     const fmtH = (k, v) => k === 'size' ? v + 'px' : k === 'gap' ? v + 'px' : k === 'ls' ? (+v).toFixed(2) + 'em' : (+v).toFixed(2).replace(/0$/, '');
     const sync = () => { box.querySelectorAll('[data-h]').forEach(el => { el.value = H[el.dataset.h]; }); box.querySelectorAll('[data-ho]').forEach(o => { o.textContent = fmtH(o.dataset.ho, H[o.dataset.ho]); }); };
     sync();
-    box.addEventListener('input', e => { const k = e.target.dataset.h; if (!k) return; H[k] = e.target.type === 'range' ? +e.target.value : e.target.value; store.set(KEY[k], H[k]); apply(); const o = box.querySelector(`[data-ho="${k}"]`); if (o) o.textContent = fmtH(k, H[k]); });
-    box.addEventListener('change', e => { const k = e.target.dataset.h; if (!k) return; H[k] = e.target.type === 'range' ? +e.target.value : e.target.value; store.set(KEY[k], H[k]); apply(); });
+    box.addEventListener('input', e => { const k = e.target.dataset.h; if (!k) return; H[k] = /^(size|lh|gap|ls)$/.test(k) ? (+e.target.value || 0) : e.target.value; if (k === 'size' && H[k] < 1) H[k] = 1; box.querySelectorAll(`[data-h="${k}"]`).forEach(x => { if (x !== e.target) x.value = H[k]; }); store.set(KEY[k], H[k]); apply(); const o = box.querySelector(`[data-ho="${k}"]`); if (o) o.textContent = fmtH(k, H[k]); });
+    box.addEventListener('change', e => { const k = e.target.dataset.h; if (!k) return; H[k] = /^(size|lh|gap|ls)$/.test(k) ? (+e.target.value || 0) : e.target.value; if (k === 'size' && H[k] < 1) H[k] = 1; box.querySelectorAll(`[data-h="${k}"]`).forEach(x => { if (x !== e.target) x.value = H[k]; }); store.set(KEY[k], H[k]); apply(); });
     box.querySelector('[data-hreset]').addEventListener('click', () => { Object.assign(H, DEF); Object.keys(DEF).forEach(k => store.set(KEY[k], DEF[k])); apply(); sync(); });
   }
 })();
@@ -6748,7 +6768,7 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
             <div class="xs-tb" id="xsTb">
               <div class="xs-tbr xs-dds">
                 <select id="xsKind" aria-label="문단 종류"><option value="body">본문</option><option value="title">제목</option><option value="sub">부제</option><option value="quote">인용</option><option value="small">작은 글</option><option value="label">라벨</option><option value="list">목록 (•)</option><option value="bubble">말풍선</option><option value="rule">구분선</option></select>
-                <span class="xs-px" title="드래그로 선택한 글자의 크기(px)"><button type="button" data-pxs="-2" aria-label="2px 작게">−</button><input id="xsPx" type="number" inputmode="numeric" min="4" max="600" placeholder="px" aria-label="선택한 글자 크기 px"><button type="button" data-pxs="2" aria-label="2px 크게">＋</button></span>
+                <span class="xs-px" title="드래그로 선택한 글자의 크기(px)"><button type="button" data-pxs="-2" aria-label="2px 작게">−</button><input id="xsPx" type="number" inputmode="numeric" min="1" placeholder="px" aria-label="선택한 글자 크기 px"><button type="button" data-pxs="2" aria-label="2px 크게">＋</button></span>
                 <select id="xsIns" aria-label="기록물 · HTML · 나누기 넣기"><option value="">기록물 · 넣기</option><optgroup label="기록물 (로그 디자인 그대로)">${Object.entries(RECORDS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('')}</optgroup><optgroup label="HTML 디자인 불러오기"><option value="html:lab">HTML/CSS 작업실에서</option><option value="html:file">HTML 파일 열기…</option><option value="html:paste">코드 붙여넣기…</option></optgroup><optgroup label="이미지"><option value="image">이미지 넣기 (파일 · 주소)…</option></optgroup><optgroup label="나누기"><option value="pagebreak">쪽 나누기</option><option value="rule">구분선</option></optgroup></select>
                 <button type="button" class="xs-cbk" id="xsColBreak" title="커서가 있는 곳에서 다음 단으로 넘겨요 (2·3·4단 배치에서)">⫼ 단 나누기</button><select id="xsWho" aria-label="말풍선 화자"><option value="">화자</option></select>
               </div>
@@ -6758,10 +6778,9 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
                 <button type="button" data-al="left" title="왼쪽"><svg viewBox="0 0 16 16"><path d="M2 4h9M2 8h12M2 12h7"/></svg></button><button type="button" data-al="center" title="가운데"><svg viewBox="0 0 16 16"><path d="M3.5 4h9M2 8h12M4.5 12h7"/></svg></button><button type="button" data-al="right" title="오른쪽"><svg viewBox="0 0 16 16"><path d="M5 4h9M2 8h12M7 12h7"/></svg></button><button type="button" data-al="justify" title="양쪽"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
                 <span class="sep"></span>
                 <button type="button" data-xs="palfg" title="선택한 글자 색 (공통 팔레트)" class="xs-cb"><b>A</b><i id="xsFgBar"></i></button><button type="button" data-xs="palhl" title="선택한 글자 형광펜" class="xs-cb"><span>형광</span><i id="xsHlBar"></i></button>
-                <span class="sep"></span>
-                <span class="xs-px xs-sp" title="커서가 있는 문단(여러 문단을 선택하면 모두)의 줄 사이 간격 · 비우면 전체 설정을 따라요"><em>행간</em><button type="button" data-lhs="-0.1" aria-label="행간 좁게">−</button><input id="xsLh" type="number" inputmode="decimal" min="0.6" max="4" step="0.05" placeholder="" aria-label="문단 행간"><button type="button" data-lhs="0.1" aria-label="행간 넓게">＋</button></span><span class="xs-px xs-sp" title="드래그로 고른 글자만 (고르지 않으면 커서가 있는 문단 전체)의 글자 사이 간격 · em 단위"><em>자간</em><button type="button" data-lss="-0.02" aria-label="자간 좁게">−</button><input id="xsLs" type="number" inputmode="decimal" min="-0.3" max="1.5" step="0.01" placeholder="0" aria-label="자간"><button type="button" data-lss="0.02" aria-label="자간 넓게">＋</button></span>
-                <span class="sep"></span>
-                <button type="button" data-xs="clearfmt" title="선택한 글자의 굵기·색·크기 등 꾸밈을 모두 지움">서식 지우기</button><button type="button" data-xs="mdall" title="# 제목, > 인용, - 목록, **굵게** 등 마크다운을 한 번에 변환">MD 변환</button>
+                
+              </div>
+              <div class="xs-tbr xs-tb3"><span class="xs-px xs-sp" title="커서가 있는 문단(여러 문단을 선택하면 모두)의 줄 사이 간격 · 비우면 전체 설정을 따라요"><em>행간</em><button type="button" data-lhs="-0.1" aria-label="행간 좁게">−</button><input id="xsLh" type="number" inputmode="decimal" min="0.6" max="4" step="0.05" placeholder="" aria-label="문단 행간"><button type="button" data-lhs="0.1" aria-label="행간 넓게">＋</button></span><span class="xs-px xs-sp" title="드래그로 고른 글자만 (고르지 않으면 커서가 있는 문단 전체)의 글자 사이 간격 · em 단위"><em>자간</em><button type="button" data-lss="-0.02" aria-label="자간 좁게">−</button><input id="xsLs" type="number" inputmode="decimal" min="-0.3" max="1.5" step="0.01" placeholder="0" aria-label="자간"><button type="button" data-lss="0.02" aria-label="자간 넓게">＋</button></span><span class="xs-tb3r"><button type="button" class="xs-tlk" data-xs="clearfmt" title="선택한 글자의 굵기·색·크기 등 꾸밈을 모두 지움">서식 지우기</button><button type="button" class="xs-tlk" data-xs="mdall" title="# 제목, > 인용, - 목록, **굵게** 등 마크다운을 한 번에 변환">MD 변환</button></span>
               </div>
               <input type="file" id="xsHtmlFile" accept=".html,.htm,.txt,text/html" hidden>
             </div>
@@ -7097,7 +7116,7 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
   function exec(cmd, val) { focusEd(); restore(); try { document.execCommand('styleWithCSS', false, true); } catch (_) {} document.execCommand(cmd, false, val); commit(); }
   const hasSel = () => { const s = getSelection(); const r = s.rangeCount && ed.contains(s.anchorNode) ? s.getRangeAt(0) : savedRange; return !!(r && !r.collapsed); };
   function setPx(px) {
-    px = Math.round(+px); if (!(px >= 4 && px <= 600)) { say('글자 크기는 4~600 사이 숫자로 입력해 주세요.'); return; }
+    px = Math.round(+px); if (!(px >= 1)) { say('글자 크기는 1 이상 숫자로 입력해 주세요.'); return; }
     focusEd(); restore(); if (!hasSel()) { say('크기를 바꿀 글자를 먼저 드래그해서 선택해 주세요.'); return; }
     try { document.execCommand('styleWithCSS', false, false); } catch (_) {}
     let lastSp = null; document.execCommand('fontSize', false, '7');
@@ -9320,7 +9339,7 @@ html.dark .xs-ed img,html.dark .xs-ed canvas,html.dark .xs-ed iframe,html.dark .
   const lgOn = on => { root.classList.toggle('lg-wide', on); bar.hidden = !on; lgSync(); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); document.querySelectorAll('[data-lg-open]').forEach(b => b.classList.toggle('on', on)); };
   bar.addEventListener('click', e => {
     const b = e.target.closest('[data-lg]'); if (!b) return; const k = b.dataset.lg;
-    if (k === 'fs-') LG.fs = Math.max(12, LG.fs - 1); if (k === 'fs+') LG.fs = Math.min(30, LG.fs + 1);
+    if (k === 'fs-') LG.fs = Math.max(6, LG.fs - 1); if (k === 'fs+') LG.fs = LG.fs + 1;
     if (k === 'w') { const ks = Object.keys(WIDTHS); LG.w = ks[(ks.indexOf(LG.w) + 1) % ks.length]; }
     if (k === 'fsc') { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (root.requestFullscreen) root.requestFullscreen().catch(() => {}); }
     if (k === 'x') return lgOn(false);
@@ -9333,6 +9352,34 @@ html.dark .xs-ed img,html.dark .xs-ed canvas,html.dark .xs-ed iframe,html.dark .
   const _go = window.go; if (typeof _go === 'function') window.go = function (p) { const r = _go.apply(this, arguments); if (root.classList.contains('lg-wide') && !document.querySelector('#page-log-view.active, #page-editor.active')) lgOn(false); return r; };
   placeReadBtn();
   window.lgApi = { on: () => lgOn(true), off: () => lgOn(false) };
+
+  /* 5) 로그 편집기 글자 크기: 정해진 목록 대신 아무 숫자나 (제한 없음) */
+  (function () {
+    const old = $('#fontSizeChoice'); if (!old) return; const row = old.closest('.format-extra-row') || old.parentElement;
+    const box = document.createElement('div'); box.className = 'fs-ctl';
+    box.innerHTML = '<button type="button" data-fs="-1" aria-label="1px 작게">−</button><input type="number" id="fontSizeNum" min="1" step="1" inputmode="numeric" placeholder="13" aria-label="글자 크기(px)"><span>px</span><button type="button" data-fs="1" aria-label="1px 크게">＋</button>';
+    const pre = document.createElement('div'); pre.className = 'fs-pre'; pre.innerHTML = [10, 12, 13, 14, 16, 18, 20, 24, 28, 32, 40, 48, 64, 80].map(n => `<button type="button" data-fsv="${n}">${n}</button>`).join('');
+    old.hidden = true; old.after(box); row.after(pre);
+    const inp = $('#fontSizeNum', box);
+    const curSize = () => { try { restoreEditorRange(); } catch (_) {} const s = getSelection(); if (!s.rangeCount) return 0; let n = s.getRangeAt(0).startContainer; n = n.nodeType === 1 ? n : n.parentElement; const wa = $('#writingArea'); if (!wa || !wa.contains(n)) return 0; return Math.round(parseFloat(getComputedStyle(n).fontSize) * 10) / 10; };
+    function setFs(px) {
+      px = Math.round(+px * 10) / 10; if (!(px > 0)) return;
+      try { restoreEditorRange(); } catch (_) {} const sel = getSelection(); if (!sel.rangeCount) return; const r = sel.getRangeAt(0), wa = $('#writingArea');
+      if (r.collapsed || !wa.contains(r.commonAncestorContainer)) { try { toast('먼저 글자를 선택해 주세요.'); } catch (_) {} return; }
+      const c = r.commonAncestorContainer, el = c.nodeType === 1 ? c : c.parentElement; let span = null;
+      if (el && el.matches('span') && el.style.fontSize && r.toString() === el.textContent) span = el;
+      if (!span) { span = document.createElement('span'); span.appendChild(r.extractContents()); span.querySelectorAll('span').forEach(x => { if (x.style.fontSize) x.style.fontSize = ''; }); r.insertNode(span); }
+      span.style.fontSize = px + 'px'; const nr = document.createRange(); nr.selectNodeContents(span); sel.removeAllRanges(); sel.addRange(nr);
+      try { rememberEditorRange(); } catch (_) {} try { persistDraftSoon(); } catch (_) {} inp.value = px;
+    }
+    box.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+    pre.addEventListener('mousedown', e => e.preventDefault());
+    box.addEventListener('click', e => { const b = e.target.closest('[data-fs]'); if (!b) return; const cur = +inp.value || curSize() || 13; setFs(Math.max(1, cur + +b.dataset.fs)); });
+    pre.addEventListener('click', e => { const b = e.target.closest('[data-fsv]'); if (b) setFs(b.dataset.fsv); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); setFs(inp.value); } });
+    inp.addEventListener('change', () => setFs(inp.value));
+    document.addEventListener('selectionchange', () => { const wa = $('#writingArea'), s = getSelection(); if (!wa || !s.rangeCount || document.activeElement === inp) return; let n = s.anchorNode; n = n && (n.nodeType === 1 ? n : n.parentElement); if (n && wa.contains(n)) inp.placeholder = String(Math.round(parseFloat(getComputedStyle(n).fontSize) * 10) / 10); });
+  })();
 })();
 
 </script>
