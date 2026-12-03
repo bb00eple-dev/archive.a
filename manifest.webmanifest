@@ -1,6 +1,6 @@
 {
-  "name": "로그 아카이브",
-  "short_name": "로그 아카이브",
+  "name": "Log",
+  "short_name": "Log",
   "description": "긴 로그 백업과 발췌",
   "lang": "ko",
   "start_url": "./",
