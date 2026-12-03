@@ -31,9 +31,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAFAFA">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="로그 아카이브">
@@ -8651,8 +8651,22 @@ html.dark .xs-ed img,html.dark .xs-ed canvas,html.dark .xs-ed iframe,html.dark .
     else if (deferred) { sub = '홈 화면·작업 표시줄에서 바로 열고, 인터넷 없이도 쓸 수 있어요'; btn = '<button class="btn small" type="button" data-pwa>설치</button>'; }
     else if (ios) sub = 'Safari 아래쪽 공유 버튼 → "홈 화면에 추가"를 눌러 주세요';
     else sub = '주소창 오른쪽의 설치 아이콘이나 브라우저 메뉴의 "앱 설치" · "홈 화면에 추가"를 눌러 주세요';
-    r.innerHTML = `<div><strong>앱으로 설치</strong><small>${sub}</small></div>${btn}`;
+    r.innerHTML = `<div><strong>앱으로 설치</strong><small>${sub}</small><small class="pwa-chk"></small></div>${btn}`;
+    if (web && !standalone() && !deferred) check(r.querySelector('.pwa-chk'));
     const b = r.querySelector('[data-pwa]'); if (b) b.onclick = async () => { deferred.prompt(); const c = await deferred.userChoice.catch(() => null); deferred = null; if (c && c.outcome === 'accepted') say('설치했어요.'); row(); };
+  }
+  /* 설치가 안 될 때 원인 찾기: 필요한 파일이 사이트에 올라가 있는지 */
+  async function check(out) {
+    const miss = [];
+    const ok = async u => { try { const r = await fetch(u + '?chk=' + Date.now(), { cache: 'no-store' }); return r.ok; } catch (_) { return false; } };
+    let man = null; try { const r = await fetch('manifest.webmanifest?chk=' + Date.now(), { cache: 'no-store' }); if (r.ok) man = await r.json(); } catch (_) {}
+    if (!man) miss.push('manifest.webmanifest');
+    for (const f of ['icon-192.png', 'icon-512.png', 'sw.js']) if (!(await ok(f))) miss.push(f);
+    if (!out.isConnected) return;
+    if (miss.length) out.innerHTML = `<b style="color:#A33A2E">설치에 필요한 파일이 사이트에 없어요: ${miss.join(', ')}</b> — index.html과 같은 곳에 올려 주세요`;
+    else if (location.protocol !== 'https:' && !/^(localhost|127\.)/.test(location.hostname)) out.textContent = 'https 주소에서만 설치돼요';
+    else if (!navigator.serviceWorker || !navigator.serviceWorker.controller) out.textContent = '파일은 다 있어요. 페이지를 한 번 새로 고친 뒤 다시 확인해 주세요';
+    else out.textContent = '설치 준비는 끝났어요 (필요한 파일 모두 확인)';
   }
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; row(); });
   addEventListener('appinstalled', () => { deferred = null; row(); });
