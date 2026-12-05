@@ -1,5 +1,5 @@
 /* Log — 오프라인 지원. 새 버전을 올릴 때 VERSION만 바꾸면 돼요. */
-const VERSION = 'v43-202612051258';
+const VERSION = 'v47-202612052132';
 const CACHE = 'log-archive-' + VERSION, FONTS = 'log-archive-fonts';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.svg', './favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u))))); /* 파일 하나가 없어도 설치는 계속 */ });
