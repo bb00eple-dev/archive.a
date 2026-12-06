@@ -1329,6 +1329,14 @@ body.cr-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 .xs-hudm .xs-hudpv{max-width:100%;min-width:0;overflow:hidden;max-height:none}
 .xs-hudm .xs-hudth{display:flex;flex-wrap:wrap;gap:4px}
 .xs-mf input.xs-input,.xs-mf input[type=url],.xs-mf input[type=text]{width:100%;min-height:36px;border:1px solid #e3e6ea;border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;color:#1f2328;background:#fff}
+/* v50 파일 이름: 한 줄 */
+.xs-fn{grid-column:1/-1;display:flex;align-items:center;min-width:0;margin:-2px 0}
+.xs-fnb{display:inline-flex;align-items:center;gap:5px;max-width:100%;height:24px;padding:0 2px;border:0;background:none;font:inherit;font-size:12px;color:#80868d;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xs-fnb b{font-weight:500;color:#3c4043;overflow:hidden;text-overflow:ellipsis}
+.xs-fnb:hover b{text-decoration:underline}
+.xs-fn .xs-input{flex:1;min-width:0;height:30px;min-height:30px;font-size:13px}
+.xf-out .xs-fn{margin:6px 0 4px}
+.xs-fn [hidden]{display:none!important}
 /* ===== 발췌 · 모드 전환 + 자유 배치 ===== */
 .xs-top{flex-wrap:wrap;gap:10px}
 .xs-mode{display:inline-flex;border:1px solid var(--xl);border-radius:8px;overflow:hidden;margin-right:auto;margin-left:12px}
@@ -1444,6 +1452,27 @@ body.cr-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 .xf-pa i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:0 0 auto}
 .xf-pa-act{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .xf-pa-act button{border:1px solid #d9dde1;background:#fff;border-radius:7px;padding:4px 9px;font:inherit;font-size:11.5px;cursor:pointer}
+/* v50 나누기 · 격자 */
+.xf-imp{background:var(--xi,#202124)!important;border-color:var(--xi,#202124)!important;color:#fff!important}
+.xf-gw{display:inline-flex;align-items:stretch;border:1px solid var(--xl);border-radius:8px;overflow:hidden;background:#fff}
+.xf-gw button{height:30px;padding:0 10px;border:0;background:none;font:inherit;font-size:13px;color:var(--xi);cursor:pointer}
+.xf-gw .xf-gset{border-left:1px solid var(--xl);padding:0 8px;color:#8a929b}
+.xf-gbtn.on{background:#EEF2FD;color:#2F55D4;font-weight:600}
+.xf-gpop .xf-tg{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12.5px}
+.xf-cut{max-height:180px;overflow:auto;margin:0 0 8px;padding:10px 12px;border:1px solid var(--xl);border-radius:8px;background:#FBFBFA;font-size:13px;line-height:1.9;color:#33373c;word-break:keep-all;overflow-wrap:anywhere}
+.xf-cp{display:inline-block;width:12px;height:1.35em;margin:0 1px;padding:0;border:0;border-radius:3px;background:none;vertical-align:-0.3em;cursor:pointer;position:relative}
+.xf-cp::before{content:'';position:absolute;left:5px;top:2px;bottom:2px;width:2px;border-radius:1px;background:#C9CED6}
+.xf-cp:hover,.xf-cp:focus-visible{background:#FCE9E4;outline:none}
+.xf-cp:hover::before,.xf-cp:focus-visible::before{background:#D2553A}
+.xf-cp.nl::before{background:#9FB2D8}
+.xf-cuthint,.xf-achint{margin:0 0 8px!important;font-size:11.5px!important;line-height:1.5}
+.xf-splits button[data-a=splitCaret]{font-weight:600}
+.xf{position:relative}
+.xf-gpop{position:absolute!important;right:0;top:50px;width:min(440px,calc(100% - 8px));margin:0!important;z-index:40}
+.xf-gpop .xf-c{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;margin:0 0 8px}
+.xf-gpop .xf-c>span{font-size:12.5px;color:#5f6770}
+.xf-gpop .xf-chips button{min-width:36px}
+@media (max-width:640px){.xf-gpop{position:relative!important;top:auto;left:auto;right:auto;width:auto;margin:8px 0!important}}
 /* (모아보기 제거됨) */
 #themeBtn{min-width:58px}
 /* ===== 기록물 고르기: 제목·설명 왼쪽 정렬로 가지런히 ===== */
@@ -2317,7 +2346,7 @@ function downloadCode(){const blob=new Blob([codeTab==='html'?codeHtml:codeCss],
 function insertCodeBlockToEditor(){const srcdoc=getCodeDocument();insertAtCursor(`<div class=\"html-embed\" contenteditable=\"false\"><div class=\"insert-label\">HTML / CSS BLOCK</div><iframe sandbox=\"allow-same-origin\" title=\"삽입 코드 미리보기\" srcdoc=\"${escapeHTML(srcdoc)}\"></iframe></div><p><br></p>`);go('editor');toast('HTML/CSS 블록을 본문에 삽입했어요')}
 function exportCurrentHTML(){const blob=new Blob([getCodeDocument()],{type:'text/html;charset=utf-8'});downloadBlob(blob,'html-export.html');toast('HTML 파일을 내보냈어요')}
 function exportWikiHTML(){const title=$('#logTitle').value||'기록 문서';const html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHTML(title)+'</title><style>body{max-width:850px;margin:50px auto;padding:0 22px;font:15px/1.9 system-ui,sans-serif;color:#242720}h1{font-size:2em;line-height:1.3}h2{margin-top:2em;border-bottom:1px solid #ddd;padding-bottom:.4em}.info{border:1px solid #ddd;padding:15px;border-radius:8px;background:#f7f8f5}</style></head><body><h1>'+escapeHTML(title)+'</h1><div class="info">기록 문서</div>'+sanitizeHTML($('#writingArea').innerHTML)+'</body></html>';downloadBlob(new Blob([html],{type:'text/html;charset=utf-8'}),'wiki-document.html');toast('열람용 HTML을 내보냈어요')}
-function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},1500)}
 function addAssets(files){[...files].forEach(f=>{if(!/^image\/(png|jpeg|gif|webp)$/.test(f.type))return;const r=new FileReader();r.onload=()=>{assets.push({name:f.name,data:r.result,type:f.type});renderAssets();renderHome();persistDemo()};r.readAsDataURL(f)});toast('이미지를 에셋에 추가했어요')}
 function renderAssets(){const root=$('#assetGrid');if(!root)return;root.innerHTML='';if(!assets.length){root.innerHTML='<div class="notice" style="grid-column:1/-1">아직 이미지가 없습니다. 이미지를 추가하면 이곳에 모아둘 수 있어요.</div>';return}assets.forEach((a,i)=>{const el=document.createElement('div');el.className='asset';el.innerHTML='<div class="asset-thumb"><img alt=""></div><div class="asset-name"></div><div class="asset-meta"></div>';el.querySelector('img').src=a.data;el.querySelector('.asset-name').textContent=a.name;el.querySelector('.asset-meta').textContent=a.type;root.append(el)})}
 function exportBackup(){const data={version:2,exportedAt:new Date().toISOString(),logs,assets,snippets,wikiArticles};downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'log-archive-backup.json');toast('백업 JSON을 다운로드했어요')}
@@ -8197,6 +8226,7 @@ setTimeout(()=>{go('library');renderLibrary();populateExcerptSources();renderSav
           <div class="xs-out">
             <button class="btn primary" type="button" data-xs="png">PNG 저장</button><button class="btn" type="button" data-xs="copy">복사</button>
             <select id="xsScale" class="select" aria-label="해상도"><option value="1">원본 크기</option><option value="1.5">1.5배</option><option value="2">2배</option></select>
+            <div class="xs-fn"><button type="button" class="xs-fnb" data-fnedit title="저장할 파일 이름 바꾸기">파일 이름 <b>글 첫머리</b> ✎</button><input id="xsFile" class="xs-input" data-fname placeholder="이름 · {날짜} {시간} {쪽} 가능" title="{날짜} {시간} {쪽}을 넣으면 그때그때 바뀌어요. 여러 쪽이면 뒤에 -1, -2가 붙어요." autocomplete="off" spellcheck="false" hidden></div>
             <input id="xsName" class="xs-input" placeholder="보관함에 저장할 이름 (선택)"><button class="btn" type="button" data-xs="save">보관함에 저장</button>
           </div>
         </aside>
@@ -9420,13 +9450,35 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     }
     return null;
   }
+  /* 저장 파일 이름: 직접 쓴 이름 → 보관함 이름 → 글 첫머리. {날짜} {시간} {쪽} 바꿔 넣기 */
+  const FNK = 'xsFilePatV50';
+  function fileName(raw, fallback, page, total) {
+    const d = new Date(), p2 = n => String(n).padStart(2, '0');
+    let s = String(raw || '').trim(); const has = /\{쪽\}/.test(s);
+    if (!s) s = fallback || 'excerpt';
+    s = s.replace(/\{날짜\}/g, `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`).replace(/\{시간\}/g, `${p2(d.getHours())}${p2(d.getMinutes())}`).replace(/\{쪽\}/g, page != null ? String(page) : '');
+    s = s.replace(/\.png$/i, '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'excerpt';
+    if (total > 1 && !has) s += '-' + page;
+    return s + '.png';
+  }
+  const rememberPat = v => { try { if (/\{(날짜|시간|쪽)\}/.test(v || '')) localStorage.setItem(FNK, v); else localStorage.removeItem(FNK); } catch (_) {} };
+  const savedPat = () => { try { return localStorage.getItem(FNK) || ''; } catch (_) { return ''; } };
+  document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-fname]')) { rememberPat(e.target.value); document.querySelectorAll('[data-fname]').forEach(x => { if (x !== e.target && !x.value.trim()) x.value = /\{/.test(e.target.value) ? e.target.value : x.value; if (typeof fnLabel === 'function') fnLabel(x); }); } });
+  const fnLabel = inp => { const b = inp.parentElement && inp.parentElement.querySelector('[data-fnedit] b'); if (b) b.textContent = inp.value.trim() || '글 첫머리'; };
+  setTimeout(() => { const v = savedPat(); document.querySelectorAll('[data-fname]').forEach(x => { if (v && !x.value) x.value = v; fnLabel(x); }); }, 0);
+  /* 파일 이름: 평소엔 한 줄 글씨, 누르면 그 자리에서 입력 칸 */
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fnedit]'); if (!b) return; const inp = b.parentElement.querySelector('[data-fname]'); b.hidden = true; inp.hidden = false; inp.focus(); inp.select(); });
+  const fnDone = inp => { inp.hidden = true; const b = inp.parentElement.querySelector('[data-fnedit]'); if (b) b.hidden = false; fnLabel(inp); };
+  document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('[data-fname]')) setTimeout(() => fnDone(e.target), 0); });
+  document.addEventListener('keydown', e => { if (e.target.matches && e.target.matches('[data-fname]') && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); e.target.blur(); } });
   const baseName = () => q('#xsName').value.trim() || firstText() || 'excerpt';
-  async function exportPage(i) { const b = await renderPageBlob(+q('#xsScale').value || 1, i); if (!b) { say('이미지를 만들지 못했어요. 해상도를 낮춰 보세요.'); return; } downloadBlob(b, `${baseName()}-${i + 1}.png`); }
+  const outName = (i, n) => fileName(q('#xsFile') ? q('#xsFile').value : '', baseName(), i + 1, n);
+  async function exportPage(i) { const b = await renderPageBlob(+q('#xsScale').value || 1, i); if (!b) { say('이미지를 만들지 못했어요. 해상도를 낮춰 보세요.'); return; } downloadBlob(b, outName(i, Math.max(2, (lastPages || []).length))); }
   async function copyPage(i) { try { const b = await renderPageBlob(+q('#xsScale').value || 1, i); await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); say('이미지를 복사했어요.'); } catch (_) { say('이 브라우저에서는 복사가 막혀 있어요. PNG 저장을 이용해 주세요.'); } }
   async function exportPng() {
     if (isSample) { say('먼저 글을 입력해 주세요.'); return; }
     const n = (lastPages || []).length || 1;
-    for (let i = 0; i < n; i++) { const b = await renderPageBlob(+q('#xsScale').value || 1, i); if (!b) { say('이미지를 만들지 못했어요. 해상도를 낮춰 보세요.'); return; } downloadBlob(b, n > 1 ? `${baseName()}-${i + 1}.png` : baseName() + '.png'); if (n > 1) await new Promise(r => setTimeout(r, 400)); }
+    for (let i = 0; i < n; i++) { const b = await renderPageBlob(+q('#xsScale').value || 1, i); if (!b) { say('이미지를 만들지 못했어요. 해상도를 낮춰 보세요.'); return; } downloadBlob(b, outName(i, n)); if (n > 1) await new Promise(r => setTimeout(r, 400)); }
   }
   async function copyPng() { if (isSample) { say('먼저 글을 입력해 주세요.'); return; } copyPage(0); }
   const firstText = () => { const b = parseDoc(ed).find(x => x.runs.some(r => r.t.trim())); return b ? b.runs.map(r => r.t).join('').trim().slice(0, 24).replace(/[\\/:*?"<>|]/g, '') : ''; };
@@ -9562,7 +9614,7 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
   window.excerptStudio = { open: openLogInStudio, state: ST, parseDoc, computeLayout, paint, TPL, mkCfg, applyTemplate, addSticker, refresh, addHtmlDesign };
   window.xsApi = {
     FONTS, FMAP, ensureFont, fontCss, fontOpts, openColor, closeSheet, styleFor, openModal, closeModal, shrinkImg, fetchData, renderSaved, persistExcerpts, IFLT,
-    blocks: () => parseDoc(ed), cfg: () => resolveInk(ST.cfg), bgImg: () => ST.bgImg, linesFromLog, addLines: list => addLines(list),
+    fileName, blocks: () => parseDoc(ed), cfg: () => resolveInk(ST.cfg), bgImg: () => ST.bgImg, linesFromLog, addLines: list => addLines(list),
     drawBackdrop: (g, W, H) => drawBackdrop(g, { W, H }, resolveInk(ST.cfg))
   };
 
@@ -9586,12 +9638,13 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
 
   /* ---------- 문서 ---------- */
   const LS = 'excerptFreeV1', LSM = 'xsModeV20';
-  const newDoc = () => ({ W: 1080, H: 1350, bg: { mode: 'simple', c1: '#F4F1EA', c2: '#D9D4C7', angle: 160, img: '', dim: 'none', dimA: 30 }, items: [], grid: false });
+  const newDoc = () => ({ W: 1080, H: 1350, bg: { mode: 'simple', c1: '#F4F1EA', c2: '#D9D4C7', angle: 160, img: '', dim: 'none', dimA: 30 }, items: [], grid: true, gtype: 'col', gcols: 6, grows: 8, gmar: 80, ggut: 24, gsnap: true });
   let D = newDoc(); try { const j = JSON.parse(localStorage.getItem(LS) || 'null'); if (j && Array.isArray(j.items)) D = Object.assign(newDoc(), j, { bg: Object.assign(newDoc().bg, j.bg || {}) }); } catch (_) {}
+  if (D.gtype == null) Object.assign(D, { grid: true, gtype: 'col', gcols: 6, grows: 8, gmar: 80, ggut: 24, gsnap: true });
   let selId = '', hist = [], fut = [], lastSnap = 0, saveT = 0, warned = false;
   const sel = () => D.items.find(i => i.id === selId) || null;
   const persist = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(D)); } catch (_) { if (!warned) { warned = true; say('저장 공간이 부족해서 자유 배치 작업을 브라우저에 임시 저장하지 못했어요. 보관함에 저장해 두세요.'); } } }, 400); };
-  const copyDoc = () => ({ W: D.W, H: D.H, bg: Object.assign({}, D.bg), grid: D.grid, items: D.items.map(i => Object.assign({}, i)) });
+  const copyDoc = () => ({ W: D.W, H: D.H, bg: Object.assign({}, D.bg), grid: D.grid, gtype: D.gtype, gcols: D.gcols, grows: D.grows, gmar: D.gmar, ggut: D.ggut, gsnap: D.gsnap, srcSig: D.srcSig, items: D.items.map(i => Object.assign({}, i)) });
   function snap(force) { const now = Date.now(); if (!force && now - lastSnap < 700) return; lastSnap = now; hist.push(copyDoc()); if (hist.length > 80) hist.shift(); fut = []; histUi(); }
   function undo() { if (!hist.length) return say('되돌릴 게 없어요.'); fut.push(copyDoc()); D = hist.pop(); lastSnap = 0; if (!sel()) selId = ''; changed(true); }
   function redo() { if (!fut.length) return say('다시 할 게 없어요.'); hist.push(copyDoc()); D = fut.pop(); lastSnap = 0; if (!sel()) selId = ''; changed(true); }
@@ -9794,8 +9847,44 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     else if (sh === 'long') { g.shadowColor = 'transparent'; for (let i = 1; i <= Math.max(3, it.size * 0.12); i++) { g.fillStyle = it.shc || 'rgba(0,0,0,.25)'; each((c, x, y) => g.fillText(c, x + i, y + i)); } }
     g.fillStyle = it.color || '#111'; each((c, x, y) => g.fillText(c, x, y)); g.restore();
   }
+  /* 배경 따라 글자색: 글자 모양만 따로 그린 뒤, 그 아래 화면 밝기를 한 점씩 읽어 두 색 중 하나로 칠한다 */
+  let acMask = null, acOut = null, bgC = null, bgKey = '';
+  /* 배경만 그린 판 (바탕과 다른 곳 찾기용) — 배경 설정이 바뀔 때만 다시 그림 */
+  function bgOnly(g, W, H, m) {
+    let cs = ''; try { if (D.bg.mode === 'simple') cs = JSON.stringify(C0(), (k, v) => typeof v === 'string' && v.length > 80 ? v.length + v.slice(-24) : v); } catch (_) {}
+    const key = [W, H, m.a, m.d, m.e, m.f, D.W, D.H, JSON.stringify(D.bg, (k, v) => typeof v === 'string' && v.length > 80 ? v.length + v.slice(-24) : v), cs].join('|');
+    if (bgC && bgKey === key) return bgC;
+    bgC = bgC || document.createElement('canvas'); bgC.width = W; bgC.height = H; const bg = bgC.getContext('2d', { willReadFrequently: true }); bg.setTransform(m); drawBg(bg, D.W, D.H); bgKey = key; return bgC;
+  }
+  function drawAuto(g, it, b) {
+    const cvs = g.canvas, W = cvs.width, H = cvs.height, m = g.getTransform();
+    const T = new DOMMatrix(m).translate(it.x + b.w / 2, it.y + b.h / 2).rotate(it.rot || 0).scale(it.flip ? -1 : 1, 1).translate(-b.w / 2, -b.h / 2);
+    const ex = it.size * 0.4, pts = [[-ex, -ex], [b.w + ex, -ex], [-ex, b.h + ex], [b.w + ex, b.h + ex]].map(([x, y]) => T.transformPoint(new DOMPoint(x, y)));
+    const x0 = Math.max(0, Math.floor(Math.min(...pts.map(p => p.x)))), y0 = Math.max(0, Math.floor(Math.min(...pts.map(p => p.y)))), x1 = Math.min(W, Math.ceil(Math.max(...pts.map(p => p.x)))), y1 = Math.min(H, Math.ceil(Math.max(...pts.map(p => p.y))));
+    const w = x1 - x0, h = y1 - y0; if (w <= 0 || h <= 0) return true;
+    if (!acMask) { acMask = document.createElement('canvas'); acOut = document.createElement('canvas'); }
+    acMask.width = w; acMask.height = h; const mg = acMask.getContext('2d', { willReadFrequently: true });
+    mg.setTransform(new DOMMatrix().translate(-x0, -y0).multiply(T)); mg.font = fstr(it); mg.textBaseline = 'middle'; mg.fillStyle = '#000';
+    b.L.G.forEach(gl => { if (gl.rot || gl.ctr) { mg.save(); mg.translate(gl.x, gl.y); if (gl.rot) mg.rotate(gl.rot); mg.textAlign = 'center'; mg.fillText(gl.ch, 0, 0); mg.restore(); } else { mg.textAlign = 'left'; mg.fillText(gl.ch, gl.x, gl.y); } });
+    let bg, mk, base = null; try { bg = g.getImageData(x0, y0, w, h); mk = mg.getImageData(0, 0, w, h); if (it.acm !== 'lum') base = bgOnly(g, W, H, m).getContext('2d').getImageData(x0, y0, w, h).data; } catch (_) { return false; }
+    const hex = c => { const v = String(c || '').replace('#', ''); const f = v.length === 3 ? v.split('').map(x => x + x).join('') : v.padEnd(6, '0'); return [parseInt(f.slice(0, 2), 16) || 0, parseInt(f.slice(2, 4), 16) || 0, parseInt(f.slice(4, 6), 16) || 0]; };
+    const dk = hex(it.color && it.color !== 'transparent' ? it.color : '#111111'), lt = hex(it.color2 || '#F4F7FB'), th = (it.acTh ?? 0.55) * 255, op = clamp(it.op ?? 1, 0, 1);
+    const B = bg.data, M = mk.data;
+    const tol = 22 + (1 - (it.acTh ?? 0.55)) * 40;
+    for (let i = 0; i < M.length; i += 4) { const a = M[i + 3]; if (!a) { M[i + 3] = 0; continue; }
+      let c; if (base) { const d = (Math.abs(B[i] - base[i]) + Math.abs(B[i + 1] - base[i + 1]) + Math.abs(B[i + 2] - base[i + 2])) / 3; c = d > tol ? lt : dk; }
+      else { const L = 0.2126 * B[i] + 0.7152 * B[i + 1] + 0.0722 * B[i + 2]; c = L >= th ? dk : lt; }
+      M[i] = c[0]; M[i + 1] = c[1]; M[i + 2] = c[2]; M[i + 3] = a * op; }
+    acOut.width = w; acOut.height = h; acOut.getContext('2d').putImageData(mk, 0, 0);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(acOut, x0, y0); g.restore();
+    return true;
+  }
   function drawItem(g, it) {
     if (it.hide) return; const b = boxOf(it);
+    if (it.t === 'text' && it.ac && it.mode !== 'none') { const it2 = Object.assign({}, it, { color: 'rgba(0,0,0,0)', shadow: it.shadow === 'long' ? 'none' : it.shadow }); drawItemRaw(g, it2, b); if (drawAuto(g, it, b)) return; drawItemRaw(g, it, b); return; }
+    drawItemRaw(g, it, b);
+  }
+  function drawItemRaw(g, it, b) {
     g.save(); g.globalAlpha = clamp(it.op ?? 1, 0, 1);
     if (it.blend && it.blend !== 'normal') g.globalCompositeOperation = it.blend;
     g.translate(it.x + b.w / 2, it.y + b.h / 2); if (it.rot) g.rotate(it.rot * R); if (it.flip) g.scale(-1, 1); g.translate(-b.w / 2, -b.h / 2);
@@ -9804,10 +9893,45 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     else if (it.t === 'image') drawImageItem(g, it, b.w, b.h);
     g.restore();
   }
+  /* 그리드: 단(여백 + 세로 단 + 단 사이) · 모듈(단 × 행) · 3분할 · 황금 분할 */
+  const GT = [['col', '단'], ['mod', '모듈'], ['thirds', '3분할'], ['golden', '황금 분할']];
+  function gridLines() {
+    const kind = D.gtype || 'col', W = D.W, H = D.H, xs = [], ys = [], pts = [], bands = [], rows = [];
+    if (kind === 'thirds' || kind === 'golden') {
+      const f = kind === 'thirds' ? [1 / 3, 2 / 3] : [0.382, 0.618];
+      f.forEach(a => { xs.push(W * a); ys.push(H * a); }); xs.forEach(x => ys.forEach(y => pts.push([x, y])));
+      xs.push(0, W / 2, W); ys.push(0, H / 2, H);
+      return { kind, xs, ys, pts, bands, rows, m: 0 };
+    }
+    const m = clamp(+D.gmar || 0, 0, Math.min(W, H) / 3), n = clamp(Math.round(+D.gcols || 6), 1, 24), gut = clamp(+D.ggut || 0, 0, 200);
+    const cw = Math.max(1, (W - m * 2 - gut * (n - 1)) / n);
+    for (let i = 0; i < n; i++) { const x = m + i * (cw + gut); bands.push({ x, w: cw }); xs.push(x, x + cw); }
+    if (kind === 'mod') { const r = clamp(Math.round(+D.grows || 8), 1, 24), rh = Math.max(1, (H - m * 2 - gut * (r - 1)) / r); for (let i = 0; i < r; i++) { const y = m + i * (rh + gut); rows.push({ y, h: rh }); ys.push(y, y + rh); } }
+    else ys.push(m, H - m);
+    xs.push(W / 2); ys.push(H / 2);
+    return { kind, xs, ys, pts, bands, rows, m, cw, gut };
+  }
+  const gridSnap = () => D.grid && D.gsnap !== false;
+  function drawGrid(g, k) {
+    const G = gridLines(); g.save(); g.lineWidth = 1 / k;
+    if (G.kind === 'thirds' || G.kind === 'golden') {
+      g.strokeStyle = 'rgba(83,74,183,.6)'; g.setLineDash([6 / k, 4 / k]);
+      const f = G.kind === 'thirds' ? [1 / 3, 2 / 3] : [0.382, 0.618];
+      f.forEach(a => { g.beginPath(); g.moveTo(D.W * a, 0); g.lineTo(D.W * a, D.H); g.stroke(); g.beginPath(); g.moveTo(0, D.H * a); g.lineTo(D.W, D.H * a); g.stroke(); });
+      g.setLineDash([]); g.fillStyle = 'rgba(83,74,183,.75)'; G.pts.forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 5 / k + 2, 0, Math.PI * 2); g.fill(); });
+    } else {
+      g.fillStyle = 'rgba(216,90,48,.11)';
+      if (G.kind === 'mod') G.bands.forEach(b => G.rows.forEach(r => g.fillRect(b.x, r.y, b.w, r.h)));
+      else G.bands.forEach(b => g.fillRect(b.x, G.m, b.w, D.H - G.m * 2));
+      g.strokeStyle = 'rgba(216,90,48,.55)'; g.strokeRect(G.m, G.m, D.W - G.m * 2, D.H - G.m * 2);
+      g.strokeStyle = 'rgba(216,90,48,.28)'; G.bands.forEach(b => { g.strokeRect(b.x, G.m, b.w, D.H - G.m * 2); });
+    }
+    g.restore();
+  }
   function paintAll(g, k, forExport) {
     g.save(); g.setTransform(k, 0, 0, k, 0, 0); drawBg(g, D.W, D.H);
     D.items.forEach(it => drawItem(g, it));
-    if (!forExport && D.grid) { g.save(); g.strokeStyle = 'rgba(80,120,255,.35)'; g.lineWidth = 1 / k; for (let i = 1; i < 12; i++) { const x = D.W * i / 12; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, D.H); g.stroke(); } for (let y = D.W / 12; y < D.H; y += D.W / 12) { g.beginPath(); g.moveTo(0, y); g.lineTo(D.W, y); g.stroke(); } g.restore(); }
+    if (!forExport && D.grid) drawGrid(g, k);
     g.restore();
   }
 
@@ -9817,17 +9941,21 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
   const wrap = document.createElement('div'); wrap.className = 'xf'; wrap.hidden = true;
   wrap.innerHTML = `
     <div class="xf-bar">
-      <button type="button" data-a="addText">＋ 글</button>
+      <button type="button" data-a="menu" data-m="import" class="xf-imp">¶ 간단 모드 글 나눠 가져오기</button>
+      <button type="button" data-a="addText">＋ 빈 글 상자</button>
       <button type="button" data-a="menu" data-m="deco">＋ 꾸미기</button>
       <label class="xf-btn">＋ 이미지<input type="file" accept="image/*" hidden data-a="imgFile"></label>
-      <button type="button" data-a="menu" data-m="import" class="xf-imp">¶ 문단별로 불러오기</button>
       <span class="xf-sp"></span>
+      <span class="xf-gw"><button type="button" data-a="grid" class="xf-gbtn" aria-pressed="false">▥ 그리드</button><button type="button" data-a="menu" data-m="grid" class="xf-gset" title="그리드 종류 · 설정" aria-label="그리드 종류 · 설정">단 ▾</button></span>
       <button type="button" data-a="undo" title="되돌리기 (Ctrl+Z)">↶</button><button type="button" data-a="redo" title="다시 (Ctrl+Y)">↷</button>
     </div>
     <div class="xf-pop" data-pop="deco" hidden></div>
+    <div class="xf-pop xf-gpop" data-pop="grid" hidden></div>
     <div class="xf-pop" data-pop="import" hidden>
+      <div class="xf-ph">간단 모드에 붙여 넣은 글을 글 상자로 나눠 가져와요</div>
       <button type="button" data-a="import" data-v="line">줄바꿈마다 따로 (추천)</button>
-      <button type="button" data-a="import" data-v="para">문단마다 따로</button>
+      <button type="button" data-a="import" data-v="para">문단마다 따로 (간단 모드의 한 문단 = 한 상자)</button>
+      <button type="button" data-a="import" data-v="sent">문장마다 따로</button>
       <button type="button" data-a="import" data-v="char">글자마다 따로 (글자 수만큼 요소가 생겨요)</button>
       <label class="xf-tg"><input type="checkbox" data-a="importClear" checked> 지금 요소를 지우고 가져오기</label>
     </div>
@@ -9841,6 +9969,7 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
         <details class="xf-sec" data-s="layers"><summary>레이어 (겹침 순서)</summary><div class="xf-layers"></div></details>
         <details class="xf-sec" data-s="page"><summary>페이지 · 배경</summary><div class="xf-page"></div></details>
         <section class="xf-sec xf-out"><div class="xf-row"><select class="select" data-a="scale"><option value="1">원본 크기</option><option value="1.5">1.5배</option><option value="2" selected>2배</option></select><button type="button" class="btn primary" data-a="png">PNG 저장</button><button type="button" class="btn" data-a="copy">복사</button></div>
+          <div class="xs-fn"><button type="button" class="xs-fnb" data-fnedit title="저장할 파일 이름 바꾸기">파일 이름 <b>글 첫머리</b> ✎</button><input class="xs-input" data-a="fname" data-fname placeholder="이름 · {날짜} {시간} 가능" title="{날짜} {시간}을 넣으면 그때그때 바뀌어요." autocomplete="off" spellcheck="false" hidden></div>
           <div class="xf-row"><input class="xs-input" data-a="name" placeholder="보관함에 저장할 이름 (선택)"><button type="button" class="btn" data-a="save">보관함에 저장</button></div>
           <div class="xf-row"><button type="button" class="xs-lk" data-a="clear">모두 지우기</button></div></section>
       </div>
@@ -9896,9 +10025,11 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     if (!op) return; const it = D.items.find(i => i.id === op.id); if (!it) return; const p = toPage(e), o = op.it0, b0 = op.b0;
     if (op.kind === 'move') {
       let nx = o.x + p.x - op.p0.x, ny = o.y + p.y - op.p0.y; op.moved = true; guides = [];
-      if (!e.altKey) { const th = 8 / S, cx = nx + b0.w / 2, cy = ny + b0.h / 2;
-        [[D.W / 2, cx, 'c'], [0, nx, 'l'], [D.W, nx + b0.w, 'r']].some(([t, v, k]) => { if (Math.abs(t - v) < th) { nx += t - v; guides.push({ v: t || 0.5 }); return true; } return false; });
-        [[D.H / 2, cy, 'c'], [0, ny, 't'], [D.H, ny + b0.h, 'b']].some(([t, v]) => { if (Math.abs(t - v) < th) { ny += t - v; guides.push({ h: t || 0.5 }); return true; } return false; }); }
+      if (!e.altKey) { const th = (gridSnap() ? 12 : 8) / S, G = gridSnap() ? gridLines() : null;
+        const tx = G ? G.xs.concat([D.W / 2]) : [D.W / 2, 0, D.W], ty = G ? G.ys.concat([D.H / 2]) : [D.H / 2, 0, D.H];
+        const best = (vals, ts) => { let bd = th, r = null; vals.forEach(v => ts.forEach(t => { const d = Math.abs(t - v); if (d < bd) { bd = d; r = [t - v, t]; } })); return r; };
+        const bx = best([nx, nx + b0.w / 2, nx + b0.w], tx); if (bx) { nx += bx[0]; guides.push({ v: bx[1] || 0.5 }); }
+        const by = best([ny, ny + b0.h / 2, ny + b0.h], ty); if (by) { ny += by[0]; guides.push({ h: by[1] || 0.5 }); } }
       it.x = Math.round(nx * 10) / 10; it.y = Math.round(ny * 10) / 10;
     } else if (op.kind === 'rot') {
       let a = Math.atan2(p.y - op.cy, p.x - op.cx) / R + 90; a = ((a % 360) + 360) % 360; if (a > 180) a -= 360;
@@ -9912,7 +10043,7 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
         const f = clamp(Math.max(lx / b0.w, ly / b0.h), 0.05, 40);
         if (it.t === 'text') { it.size = Math.max(4, Math.round(o.size * f * 10) / 10); if (+o.w) it.w = Math.round(o.w * f); if (+o.h) it.h = Math.round(o.h * f); if (+o.arc) it.arc = Math.round(o.arc * f); it.ls = Math.round((+o.ls || 0) * f * 10) / 10; if (+o.sw) it.sw = Math.round(o.sw * f * 10) / 10; if (+o.pad) it.pad = Math.round(o.pad * f); }
         else { it.w = Math.max(4, Math.round(o.w * f)); it.h = Math.max(2, Math.round(o.h * f)); }
-      } else if (op.kind === 'e') { const nw = Math.max(10, Math.round(lx)); if (it.t === 'text') it.w = Math.max(it.size, nw - (+it.pad || 0) * 2 * (it.box && it.box !== 'none' ? 1 : 0)); else it.w = nw; }
+      } else if (op.kind === 'e') { let nw = Math.max(10, Math.round(lx)); if (gridSnap() && !e.altKey && !(o.rot || 0)) { const G = gridLines(), r = o.x + nw; let bd = 12 / S, t = null; G.xs.forEach(x => { if (Math.abs(x - r) < bd) { bd = Math.abs(x - r); t = x; } }); if (t != null) { nw = Math.round(t - o.x); guides = [{ v: t }]; } } if (it.t === 'text') it.w = Math.max(it.size, nw - (+it.pad || 0) * 2 * (it.box && it.box !== 'none' ? 1 : 0)); else it.w = nw; }
       else if (op.kind === 's') { const nh = Math.max(2, Math.round(ly)); if (it.t === 'text') it.h = Math.max(it.size, nh); else it.h = nh; }
       const nb = boxOf(it); const ntl = tl; // 왼쪽 위 모서리 고정(회전 고려)
       if (op.kind !== 'se' || true) { const ncx = ntl[0] + ux[0] * nb.w / 2 + uy[0] * nb.h / 2, ncy = ntl[1] + ux[1] * nb.w / 2 + uy[1] * nb.h / 2; it.x = Math.round((ncx - nb.w / 2) * 10) / 10; it.y = Math.round((ncy - nb.h / 2) * 10) / 10; }
@@ -9970,19 +10101,23 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     const im = new Image(); im.onload = () => { const r = im.height / im.width, w = Math.min(D.W * 0.62, 700); add({ id: uid(), t: 'image', src, w: Math.round(w), h: Math.round(w * r), rot: 0, op: 1, frame: 'none', mask: 'none', flt: 'none', fAmt: 100, grain: 0, zoom: 1, ox: 0, oy: 0, rad: 0, x: 0, y: 0 }); }; im.onerror = () => say('이미지를 읽지 못했어요.'); im.src = src;
   }
 
+  /* ---------- 나누기 도우미 ---------- */
+  const SENT_RE = /(?<=[.!?。？！…~][”"’'」』)\]]*)\s+/;
+  const sentences = t => String(t || '').split('\n').flatMap(l => l.split(SENT_RE)).map(x => x.trim()).filter(Boolean);
+  const linesOf = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
   /* ---------- 간단 모드 글 가져오기 ---------- */
   function importSimple(how, clear) {
     let blocks = []; try { blocks = X.blocks(); } catch (_) {}
     if (!blocks.length) { say('간단 모드 편집기에 글이 없어요.'); return; }
     snap(true); if (clear) D.items = [];
-    const C = C0(), padL = C.padL || 110, padR = C.padR || 110, W = D.W - padL - padR; let y = C.padT || 120; let n = 0;
+    const C = C0(), gm = D.grid && /^(col|mod)$/.test(D.gtype || 'col') && +D.gmar > 0 ? +D.gmar : 0, padL = gm || C.padL || 110, padR = gm || C.padR || 110, W = D.W - padL - padR; let y = gm || C.padT || 120; let n = 0;
     const mk = (k, text, a) => { const st = X.styleFor(k, C); const head = /^(title|sub)$/.test(k); return baseText({ text, font: head ? C.ft : C.fb, size: Math.round(st.size), weight: st.w, italic: !!st.it, color: st.color || C.ink, ls: Math.round((st.ls || 0) * st.size * 10) / 10, lh: st.lh, align: (a || (head ? C.alignT : C.align) || 'left').replace('justify', 'left'), w: W, x: padL, y: 0, op: st.alpha || 1 }); };
     blocks.forEach(b => {
       if (b.k === 'design') { const m = /<img[^>]+src="([^"]+)"/.exec(b.html || ''); if (m) { const it = { id: uid(), t: 'image', src: m[1].replace(/&amp;/g, '&'), w: Math.round(W * 0.8), h: Math.round(W * 0.6), rot: 0, op: 1, frame: 'none', mask: 'none', flt: 'none', fAmt: 100, grain: 0, zoom: 1, ox: 0, oy: 0, rad: 0, x: padL + W * 0.1, y }; const im = new Image(); im.onload = () => { it.h = Math.round(it.w * im.height / im.width); draw(); }; im.src = it.src; D.items.push(it); y += it.h + 40; n++; } return; }
       if (b.k === 'rule') { D.items.push({ id: uid(), t: 'shape', kind: 'line', w: Math.round(W * 0.3), h: 3, x: padL + W * 0.35, y: y + 20, fill: C.ink || '#111', stroke: 'none', sw: 0, rot: 0, op: 0.6 }); y += 60; return; }
       if (b.k === 'pagebreak') return;
       const text = b.runs.map(r => r.t).join(''); if (!text.trim()) return;
-      const parts = how === 'para' ? [text] : text.split('\n').filter(s => s.trim());
+      const parts = how === 'para' ? [text] : how === 'sent' ? sentences(text) : text.split('\n').filter(s => s.trim());
       parts.forEach(t => {
         const it = mk(b.k, t, b.a); it.y = y; const L = layText(it);
         if (how === 'char') { L.G.forEach(gl => { if (!gl.ch.trim()) return; const c = baseText(Object.assign({}, it, { id: uid(), text: gl.ch, w: 0, h: 0, align: 'left' })); const cb = layText(c); c.x = Math.round((it.x + gl.x - (gl.ctr ? cb.w / 2 : 0)) * 10) / 10; c.y = Math.round((it.y + gl.y - cb.h / 2) * 10) / 10; D.items.push(c); n++; }); }
@@ -10008,8 +10143,40 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     const box = q('.xf-paras', wrap); if (!box) return; const list = D.items.filter(i => i.t === 'text').slice().sort((a, b) => a.y - b.y || a.x - b.x);
     q('.xf-pcount', wrap).textContent = list.length ? list.length + '개' : '';
     box.innerHTML = list.length ? list.map((it, n) => `<button type="button" class="xf-pa${it.id === selId ? ' on' : ''}" data-pa="${it.id}"><em>${n + 1}</em><span style="font-weight:${it.weight >= 600 ? 700 : 400}">${esc(String(it.text).replace(/\s+/g, ' ').trim().slice(0, 40) || '(빈 글)')}</span><i style="background:${esc(it.color)}"></i></button>`).join('') + (sel() && sel().t === 'text' ? '<div class="xf-pa-act"><button type="button" data-a="styleAll">이 문단 모양을 모든 문단에</button><button type="button" data-a="styleSame">같은 크기 문단에만</button></div>' : '')
-      : '<p class="xf-dim">위의 <b>¶ 문단별로 불러오기</b>를 누르면 간단 모드 글이 줄바꿈마다 따로 들어와요. 문단마다 글꼴·크기·색·자간·행간·위치·회전을 따로 바꿀 수 있어요.</p>';
+      : '<p class="xf-dim">위의 <b>¶ 간단 모드 글 나눠 가져오기</b>를 누르면 간단 모드 글이 줄바꿈마다 따로 들어와요. 문단마다 글꼴·크기·색·자간·행간·위치·회전을 따로 바꿀 수 있어요.</p>';
   }
+  /* 읽는 순서 (위 → 아래, 왼쪽 → 오른쪽) */
+  const readOrder = () => D.items.filter(i => i.t === 'text').slice().sort((a, b) => (Math.abs(a.y - b.y) < 4 ? a.x - b.x : a.y - b.y));
+  /* 나눌 자리 표시: 띄어쓰기 · 줄바꿈 · 문장부호 뒤마다 ｜ */
+  function cutHtml(t) {
+    t = String(t || ''); if (!t.trim()) return '<span class="xf-dim">(빈 글)</span>';
+    if (t.length > 1500) return '<span class="xf-dim">글이 길어서 자리 표시는 생략했어요. 커서에서 나누기 · 줄바꿈마다 · 문장마다를 써 주세요.</span>';
+    let h = '', i = 0; const re = /(\s+)|([,.!?。？！…~、，][”"’'」』)\]]*)/g; let m;
+    while ((m = re.exec(t))) {
+      const end = m.index + m[0].length; const word = t.slice(i, m[1] ? m.index : end);
+      h += esc(word); const nl = m[1] && m[1].includes('\n');
+      const skip = !m[1] && /\s/.test(t[end] || '');
+      if (end < t.length && !skip) h += `<button type="button" class="xf-cp${nl ? ' nl' : ''}" data-a="cut" data-v="${end}" title="여기서 나누기" aria-label="여기서 나누기"></button>` + (nl ? '<br>' : m[1] ? ' ' : '');
+      else if (m[1] && end < t.length) h += m[1].includes('\n') ? '<br>' : ' ';
+      i = end;
+    }
+    return h + esc(t.slice(i));
+  }
+  /* 글 상자 하나를 여러 개로: 첫 조각은 그 자리, 나머지는 바로 아래(세로쓰기는 왼쪽)에 차례로 */
+  function splitPieces(src, pieces) {
+    pieces = pieces.map(x => String(x).replace(/^\s+|\s+$/g, '')).filter(Boolean); if (pieces.length < 2) return say('나눌 곳이 없어요.');
+    snap(true); const gap = Math.round(src.size * (+src.lh || 1.4) * 0.45), out = []; let prev = null; const sb0 = boxOf(src), src0b = { y: src.y, h: sb0.h };
+    pieces.forEach((t, k) => { const c = k === 0 ? src : Object.assign({}, src, { id: uid(), lock: false }); c.text = t; tcache.delete(c.id);
+      if (k > 0) { const pb = boxOf(prev); if (src.mode === 'vert') { c.y = src.y; c.x = Math.round((prev.x - boxOf(c).w - gap) * 10) / 10; } else { c.x = src.x; c.y = Math.round((prev.y + pb.h + gap) * 10) / 10; } }
+      out.push(c); prev = c; });
+    /* 아래에 있던 상자들은 늘어난 만큼 내려 준다 (세로쓰기는 왼쪽으로) */
+    const last0 = out[out.length - 1], lb0 = boxOf(last0), firstB = boxOf(src);
+    if (src.mode === 'vert') { const shift = (src.x) - last0.x; D.items.forEach(o => { if (out.includes(o) || o.lock) return; const ob = boxOf(o); if (o.x + ob.w <= src.x + 1 && !(o.y > src.y + firstB.h || o.y + ob.h < src.y)) o.x -= shift; }); }
+    else { const delta = (last0.y + lb0.h) - (src0b.y + src0b.h); if (delta > 0) D.items.forEach(o => { if (out.includes(o) || o.lock) return; const ob = boxOf(o); if (o.y >= src0b.y + src0b.h - 2 && o.x < src.x + Math.max(firstB.w, lb0.w) && o.x + ob.w > src.x) o.y = Math.round((o.y + delta) * 10) / 10; }); }
+    const i = D.items.indexOf(src); D.items.splice(i + 1, 0, ...out.slice(1)); selId = out[1].id; changed();
+    const last = out[out.length - 1], lb = boxOf(last); if (last.y + lb.h > D.H) say(`${out.length}개로 나눴어요. 아래로 넘친 상자는 끌어서 옮겨 주세요.`); else say(`${out.length}개로 나눴어요. 끌어서 자유롭게 옮길 수 있어요.`);
+  }
+  let rpT = 0; const renderParasSoon = () => { clearTimeout(rpT); rpT = setTimeout(renderParas, 300); };
   /* 글 상자 → 글자 / 줄로 쪼개기 (모양 그대로) */
   function splitText(it, by) {
     const L = layText(it), b = boxOf(it), cx = it.x + b.w / 2, cy = it.y + b.h / 2, a = (it.rot || 0) * R;
@@ -10033,15 +10200,17 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
   function renderProps(keepFocus) {
     const it = sel(); const sec = q('[data-s=item]', wrap);
     if (keepFocus && document.activeElement && props.contains(document.activeElement)) { syncNums(); return; }
-    if (!it) { sec.classList.add('empty'); props.innerHTML = '<p class="xf-dim">요소를 누르면 여기서 위치·크기·글꼴·색을 숫자로 정확히 바꿀 수 있어요. 위의 <b>＋ 글</b>, <b>＋ 꾸미기</b>, <b>＋ 이미지</b>로 시작하거나 간단 모드 글을 가져오세요.</p>'; return; }
+    if (!it) { sec.classList.add('empty'); props.innerHTML = '<p class="xf-dim">요소를 누르면 여기서 위치·크기·글꼴·색을 숫자로 정확히 바꿀 수 있어요. 간단 모드에 붙여 넣은 글을 위의 <b>¶ 간단 모드 글 나눠 가져오기</b>로 불러오면 글 상자로 나뉘어 들어와요.</p>'; return; }
     sec.classList.remove('empty'); const b = boxOf(it);
     let h = `<div class="xf-act"><button type="button" data-a="front" title="맨 앞으로">맨앞</button><button type="button" data-a="fwd">앞으로</button><button type="button" data-a="back">뒤로</button><button type="button" data-a="bottom" title="맨 뒤로">맨뒤</button><button type="button" data-a="dup">복제</button><button type="button" data-a="lock">${it.lock ? '잠금 풀기' : '잠그기'}</button><button type="button" data-a="flip">좌우 뒤집기</button><button type="button" data-a="del" class="dg">삭제</button></div>`;
     if (it.t === 'text') {
       h += `<label class="xf-ta"><span>내용</span><textarea data-p="text" rows="${Math.min(6, Math.max(2, String(it.text).split('\n').length))}">${esc(it.text)}</textarea></label>`;
+      h += `<div class="xf-sub">나누기 · 합치기</div><p class="xf-dim xf-cuthint">아래 글에서 나눌 자리 <b>｜</b>를 누르거나, 내용 칸에 커서를 두고 <b>커서에서 나누기</b>를 눌러요. 나뉜 글은 바로 아래에 새 상자로 놓여요.</p><div class="xf-cut">${cutHtml(it.text)}</div>
+        <div class="xf-act xf-splits"><button type="button" data-a="splitCaret">✂ 커서에서 나누기</button><button type="button" data-a="splitNl">줄바꿈마다</button><button type="button" data-a="splitSent">문장마다</button><button type="button" data-a="splitLine">보이는 줄마다</button><button type="button" data-a="splitChar">글자마다</button><button type="button" data-a="merge">다음 글과 합치기</button></div>`;
       h += ch('mode', [['horz', '가로쓰기'], ['vert', '세로쓰기'], ['arc', '원형']], it.mode || 'horz', '쓰기');
       h += `<div class="xf-c"><span>글꼴</span><select class="select" data-p="font">${X.fontOpts(it.font)}</select></div>`;
       h += nc('size', '글자 크기', 4, 800, 1, 'px', r1(it.size)) + ch('weight', [[300, '가늘게'], [400, '보통'], [700, '굵게'], [900, '아주 굵게']], it.weight, '굵기');
-      h += col('color', '글자색', it.color) + ch('italic', [['false', '바로'], ['true', '기울임']], String(!!it.italic), '기울기');
+      h += col('color', it.ac ? (it.acm === 'lum' ? '밝은 곳 위 색' : '바탕 위 색') : '글자색', it.color) + ch('ac', [['false', '끔'], ['true', '켬']], String(!!it.ac), '배경 따라 색') + (it.ac ? ch('acm', [['shape', '바탕과 다른 곳'], ['lum', '밝기']], it.acm || 'shape', '알아보는 기준') + col('color2', it.acm === 'lum' ? '어두운 곳 위 색' : '사진·도형 위 색', it.color2 || '#F4F7FB') + nc('acTh', it.acm === 'lum' ? '기준 밝기' : '민감도', 5, 95, 5, '%', Math.round((it.acTh ?? 0.55) * 100)) + `<p class="xf-dim xf-achint">${it.acm === 'lum' ? '글자 아래 화면의 밝기를 한 점씩 읽어서, 밝은 곳은 위 색, 어두운 곳은 아래 색으로 칠해요. 사진 위에 쓸 때 좋아요.' : '바탕만 있는 곳은 위 색, 사진·도형이 겹친 곳은 아래 색으로 칠해요. 글자가 도형 경계에 걸치면 그 자리에서 색이 나뉘어요.'}</p>` : '') + ch('italic', [['false', '바로'], ['true', '기울임']], String(!!it.italic), '기울기');
       h += nc('ls', it.mode === 'vert' ? '글자 사이(세로)' : '자간', -40, 200, 0.5, 'px', r1(it.ls)) + nc('lh', it.mode === 'vert' ? '줄 사이(가로)' : '행간', 0.6, 4, 0.05, '배', r1(it.lh * 100) / 100);
       h += ch('align', it.mode === 'vert' ? [['left', '위'], ['center', '가운데'], ['right', '아래']] : [['left', '왼쪽'], ['center', '가운데'], ['right', '오른쪽']], it.align, '정렬');
       if (it.mode === 'arc') h += nc('arc', '원 반지름', 20, 2000, 2, 'px', r1(it.arc || it.size * 3));
@@ -10050,7 +10219,6 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
       h += `<div class="xf-sub">효과</div>` + nc('sw', '외곽선 두께', 0, 60, 0.5, 'px', r1(it.sw)) + col('sc', '외곽선 색', it.sc) + ch('shadow', [['none', '없음'], ['soft', '부드러운 그림자'], ['hard', '딱딱한 그림자'], ['long', '긴 그림자'], ['glow', '빛 번짐']], it.shadow || 'none', '그림자') + (it.shadow && it.shadow !== 'none' && it.shadow !== 'soft' ? col('shc', '그림자 색', it.shc || '#000000') : '');
       h += ch('box', [['none', '없음'], ['rect', '사각'], ['round', '둥근'], ['pill', '알약']], it.box || 'none', '배경 상자') + (it.box && it.box !== 'none' ? col('boxc', '상자 색', it.boxc) + nc('pad', '상자 여백', 0, 200, 1, 'px', r1(it.pad)) : '');
       h += ch('line', [['none', '없음'], ['under', it.mode === 'vert' ? '오른쪽 선' : '밑줄'], ['over', it.mode === 'vert' ? '왼쪽 선' : '윗줄'], ['both', '양쪽']], it.line || 'none', '선') + (it.line && it.line !== 'none' ? col('linec', '선 색', it.linec || it.color) : '');
-      h += `<div class="xf-act"><button type="button" data-a="splitLine">줄마다 쪼개기</button><button type="button" data-a="splitChar">글자마다 쪼개기</button></div>`;
     } else if (it.t === 'shape') {
       h += `<div class="xf-c"><span>모양</span><select class="select" data-p="kind">${SHAPES.map(([k, n]) => `<option value="${k}"${k === it.kind ? ' selected' : ''}>${n}</option>`).join('')}</select></div>`;
       h += col('fill', '채우기', it.fill, true) + col('stroke', '선 색', it.stroke, true) + nc('sw', '선 두께', 0, 80, 0.5, 'px', r1(it.sw));
@@ -10072,7 +10240,7 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     props.innerHTML = h; void b;
   }
   /* 숫자 칸 ↔ 값 (드래그 중에도 숫자 갱신) */
-  const VIEW = { op: v => Math.round((v ?? 1) * 100) };
+  const VIEW = { op: v => Math.round((v ?? 1) * 100), acTh: v => Math.round((v ?? 0.55) * 100) };
   function syncNums() { const it = sel(); if (!it) return; qa('input[type=number][data-p]', props).forEach(n => { if (document.activeElement === n) return; const k = n.dataset.p, v = VIEW[k] ? VIEW[k](it[k]) : (k === 'lh' || k === 'zoom' || k === 'ox' || k === 'oy' ? Math.round((+it[k] || (k === 'zoom' ? 1 : 0)) * 100) / 100 : r1(it[k])); n.value = v; }); }
   function setProp(k, raw) {
     const it = sel(); if (!it) return; snap();
@@ -10080,7 +10248,8 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     let v = raw;
     if (k === 'op') v = clamp((+raw || 0) / 100, 0, 1);
     else if (num.includes(k)) { v = +raw; if (!isFinite(v)) return; }
-    else if (k === 'italic') v = raw === 'true' || raw === true;
+    else if (k === 'italic' || k === 'ac') v = raw === 'true' || raw === true;
+    else if (k === 'acTh') v = clamp((+raw || 55) / 100, 0.05, 0.95);
     const b0 = it.t === 'text' && /^(mode|size|font|weight|ls|lh|text|w|h|arc|align|pad|box)$/.test(k) ? boxOf(it) : null, c0 = b0 ? [it.x + b0.w / 2, it.y + b0.h / 2] : null;
     it[k] = v;
     if (k === 'mode' && v === 'arc' && !+it.arc) it.arc = Math.round(it.size * 3);
@@ -10090,7 +10259,7 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     draw(); persist(); renderLayersSoon();
   }
   let lt = 0; const renderLayersSoon = () => { clearTimeout(lt); lt = setTimeout(renderLayers, 250); };
-  props.addEventListener('input', e => { const t = e.target, k = t.dataset.p; if (!k) return; if (t.type === 'number') { if (t.value === '' || t.value === '-') return; } setProp(k, t.value); if (t.type === 'number') syncNumsExcept(t); });
+  props.addEventListener('input', e => { const t = e.target, k = t.dataset.p; if (!k) return; if (t.type === 'number') { if (t.value === '' || t.value === '-') return; } setProp(k, t.value); if (t.type === 'number') syncNumsExcept(t); if (k === 'text') { const cb = q('.xf-cut', props); if (cb) cb.innerHTML = cutHtml(t.value); renderParasSoon(); } });
   props.addEventListener('change', e => { const t = e.target, k = t.dataset.p; if (!k) return; if (t.tagName === 'SELECT' || (t.type === 'number')) { setProp(k, t.value); if (/^(kind|blend)$/.test(k)) renderProps(); } });
   function syncNumsExcept() { /* 입력 중인 칸은 그대로 둔다 */ }
   /* ± 버튼: 누르고 있으면 계속 */
@@ -10121,6 +10290,16 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
       case 'ratio': if (!it) return; { const im = imgOf(it.src); if (im) { snap(true); it.h = Math.round(it.w * im.height / im.width); } } break;
       case 'styleAll': case 'styleSame': if (!it || it.t !== 'text') return; { snap(true); const KS = ['font', 'size', 'weight', 'italic', 'color', 'ls', 'lh', 'align', 'sw', 'sc', 'shadow', 'box', 'boxc', 'pad', 'line', 'op']; let n = 0; D.items.forEach(o => { if (o === it || o.t !== 'text' || (a === 'styleSame' && o.size !== it.size)) return; KS.forEach(k => { if (k in it) o[k] = it[k]; }); n++; }); say(`${n}개 문단에 같은 모양을 적용했어요.`); } break;
       case 'splitChar': if (it) splitText(it, 'char'); return;
+      case 'splitCaret': if (it && it.t === 'text') { const ta = q('[data-p=text]', props), pos = ta ? ta.selectionStart : -1; if (pos <= 0 || pos >= String(it.text).length) return say('내용 칸에서 나눌 자리에 커서를 두고 눌러 주세요.'); splitPieces(it, [it.text.slice(0, pos), it.text.slice(pos)]); } return;
+      case 'cut': if (it && it.t === 'text') { const pos = +v; splitPieces(it, [it.text.slice(0, pos), it.text.slice(pos)]); } return;
+      case 'splitNl': if (it && it.t === 'text') { const ps = linesOf(it.text); if (ps.length < 2) return say('줄바꿈이 없어요.'); splitPieces(it, ps); } return;
+      case 'splitSent': if (it && it.t === 'text') { const ps = sentences(it.text); if (ps.length < 2) return say('나눌 문장이 하나뿐이에요.'); splitPieces(it, ps); } return;
+      case 'merge': if (!it || it.t !== 'text') return; { const list = readOrder(), j = list.indexOf(it), nx = list[j + 1]; if (!nx) return say('아래에 합칠 글 상자가 없어요.'); snap(true); it.text = String(it.text).replace(/\s+$/, '') + '\n' + String(nx.text).replace(/^\s+/, ''); D.items.splice(D.items.indexOf(nx), 1); tcache.delete(it.id); say('아래 글 상자와 합쳤어요.'); } break;
+      case 'gfit': if (!it) return; { const G = gridLines(), b = boxOf(it), near = (v, arr) => arr.reduce((a, c) => Math.abs(c - v) < Math.abs(a - v) ? c : a, arr[0]); snap(true);
+        if (G.kind === 'thirds' || G.kind === 'golden') { const cx = it.x + b.w / 2, cy = it.y + b.h / 2; let best = G.pts[0], bd = 1e9; G.pts.forEach(p => { const d = Math.hypot(p[0] - cx, p[1] - cy); if (d < bd) { bd = d; best = p; } }); it.x = Math.round((best[0] - b.w / 2) * 10) / 10; it.y = Math.round((best[1] - b.h / 2) * 10) / 10; break; }
+        const L = G.bands.map(x => x.x), Rr = G.bands.map(x => x.x + x.w); const l = near(it.x, L); let r = near(it.x + b.w, Rr); if (r <= l) r = Rr[L.indexOf(l)];
+        if (it.t === 'text') { if (it.mode === 'horz' || !it.mode) it.w = Math.max(it.size, Math.round(r - l - (it.box && it.box !== 'none' ? (+it.pad || 0) * 2 : 0))); } else { const f = (r - l) / it.w; if (it.t === 'image') it.h = Math.round(it.h * f); it.w = Math.round(r - l); }
+        it.x = Math.round(l * 10) / 10; if (G.rows.length) it.y = Math.round(near(it.y, G.rows.map(x => x.y)) * 10) / 10; } break;
       case 'splitLine': if (it) splitText(it, 'line'); return;
       default: return;
     }
@@ -10153,7 +10332,7 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
       + (b.mode === 'solid' || b.mode === 'gradient' ? col('bg.c1', b.mode === 'gradient' ? '시작 색' : '배경색', b.c1) : '')
       + (b.mode === 'gradient' ? col('bg.c2', '끝 색', b.c2) + nc('bg.angle', '방향', 0, 360, 15, '°', b.angle) : '')
       + (b.mode === 'image' ? `<div class="xf-act"><label class="xf-btn">배경 이미지 올리기<input type="file" accept="image/*" hidden data-pg="img"></label></div>` + `<div class="xf-c"><span>덮기</span><div class="xf-chips" data-pg="dim">${[['none', '없음'], ['black', '검정'], ['white', '하양']].map(([v, l]) => `<button type="button" data-v="${v}" class="${(b.dim || 'none') === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>` + (b.dim && b.dim !== 'none' ? nc('bg.dimA', '덮기 정도', 0, 100, 5, '%', b.dimA) : '') : '')
-      + `<label class="xf-tg"><input type="checkbox" data-pg="grid"${D.grid ? ' checked' : ''}> 12칸 격자 보기 (저장 이미지에는 안 나와요)</label>`;
+      + `<p class="xf-dim">그리드는 위 막대의 <b>▥ 그리드</b>로 켜고 끄고, 옆 단추에서 종류(단 · 모듈 · 3분할 · 황금 분할)와 여백을 바꿔요.</p>`;
   }
   const pageBox = q('.xf-page', wrap);
   const setPg = (k, v) => { snap(); if (k === 'W' || k === 'H') { D[k] = clamp(+v || 1080, 300, k === 'W' ? 4000 : 8000); fit(); } else if (k.startsWith('bg.')) { D.bg[k.slice(3)] = isNaN(+v) || /^#/.test(v) ? v : +v; draw(); } persist(); };
@@ -10168,10 +10347,24 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
 
   /* ---------- 위쪽 도구 ---------- */
   function readImg(f, cb, max) { const fr = new FileReader(); fr.onload = () => X.shrinkImg(fr.result, max || 1800, cb); fr.readAsDataURL(f); }
+  function gridUi() { const b = q('[data-a=grid]', wrap); if (b) { b.classList.toggle('on', !!D.grid); b.setAttribute('aria-pressed', D.grid ? 'true' : 'false'); } const s2 = q('.xf-gset', wrap); if (s2) s2.textContent = ((GT.find(x => x[0] === (D.gtype || 'col')) || GT[0])[1]) + ' ▾'; }
+  function renderGridPop() {
+    const box = q('[data-pop=grid]', wrap), t = D.gtype || 'col', chip = (k, list, cur, fmt) => `<div class="xf-chips" data-gpc="${k}">${list.map(v => `<button type="button" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${fmt ? fmt(v) : v}</button>`).join('')}</div>`;
+    box.innerHTML = `<div class="xf-ph">그리드 (저장 이미지에는 안 나와요)</div>
+      <div class="xf-c"><span>종류</span><div class="xf-chips" data-gpc="gtype">${GT.map(([v, l]) => `<button type="button" data-v="${v}" class="${t === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      ${t === 'col' || t === 'mod' ? `<div class="xf-c"><span>단 수</span>${chip('gcols', [2, 3, 4, 5, 6, 8, 12], +D.gcols || 6)}</div>
+      ${t === 'mod' ? `<div class="xf-c"><span>행 수</span>${chip('grows', [3, 4, 5, 6, 8, 10, 12], +D.grows || 8)}</div>` : ''}
+      <div class="xf-c"><span>바깥 여백</span>${chip('gmar', [0, 40, 60, 80, 120, 160], +D.gmar || 0, v => v ? v : '없음')}</div>
+      <div class="xf-c"><span>단 사이</span>${chip('ggut', [0, 12, 24, 36, 48], +D.ggut || 0, v => v ? v : '없음')}</div>` : `<p class="xf-dim">${t === 'thirds' ? '가로 · 세로를 셋으로 나눈 선이에요. 교차하는 네 점에 중요한 글이나 사진을 두면 눈이 먼저 가요.' : '1 : 1.618 비율 자리에 그은 선이에요. 큰 제목이나 사진의 중심을 점에 맞춰 보세요.'}</p>`}
+      <label class="xf-tg"><input type="checkbox" data-gp="on"${D.grid ? ' checked' : ''}> 그리드 보기</label>
+      <label class="xf-tg"><input type="checkbox" data-gp="snap"${D.gsnap !== false ? ' checked' : ''}> 옮기거나 폭을 바꿀 때 그리드에 붙이기 <small>(끌 때 Alt를 누르면 잠깐 안 붙어요)</small></label>
+      <div class="xf-act"><button type="button" data-a="gfitSel">${t === 'thirds' || t === 'golden' ? '고른 요소를 가까운 점에 맞추기' : '고른 요소를 단에 맞추기'}</button></div>`;
+  }
   function pop(name) { qa('.xf-pop', wrap).forEach(p => { p.hidden = p.dataset.pop !== name || !p.hidden; }); if (name === 'deco') renderDeco(); }
   wrap.addEventListener('click', e => {
     const a = e.target.closest('[data-a]'); if (!a || props.contains(a) || pageBox.contains(a)) return; const k = a.dataset.a;
-    if (k === 'menu') { pop(a.dataset.m); return; }
+    if (k === 'menu') { pop(a.dataset.m); if (a.dataset.m === 'grid') renderGridPop(); return; }
+    if (k === 'grid') { D.grid = !D.grid; gridUi(); draw(); persist(); say(D.grid ? (D.gsnap !== false ? '그리드를 켰어요. 옮기면 그리드에 붙어요.' : '그리드를 켰어요.') : '그리드를 껐어요.'); return; }
     if (k === 'addText') { qa('.xf-pop', wrap).forEach(p => { p.hidden = true; }); add(baseText()); const ta = q('[data-p=text]', props); if (ta) { ta.focus(); ta.select(); } return; }
     if (k === 'tp') { const [, o] = TPRESETS[+a.dataset.v]; const C = C0(); add(baseText(Object.assign({}, o, { color: o.color || C.ink || '#111111' }))); pop(''); return; }
     if (k === 'shape') { addShape(a.dataset.v); pop(''); return; }
@@ -10183,6 +10376,8 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     if (k === 'png') return exportPng(); if (k === 'copy') return copyPng(); if (k === 'save') return saveArchive();
     if (k === 'clear') { const go2 = () => { snap(true); D.items = []; selId = ''; changed(); }; if (!D.items.length) go2(); else uiConfirm('자유 배치의 모든 요소를 지울까요?\n되돌리기로 살릴 수 있어요.').then(ok => { if (ok) go2(); }); return; }
   });
+  wrap.addEventListener('change', e => { const gp = e.target.dataset.gp; if (gp) { if (gp === 'on') { D.grid = e.target.checked; gridUi(); } else D.gsnap = e.target.checked; draw(); persist(); return; } });
+  wrap.addEventListener('click', e => { const c = e.target.closest('[data-gpc] button'); if (c) { if (c.parentElement.dataset.gpc === 'gtype') setTimeout(gridUi, 0); const gk = c.parentElement.dataset.gpc; D[gk] = gk === 'gtype' ? c.dataset.v : +c.dataset.v; if (!D.grid) { D.grid = true; gridUi(); } renderGridPop(); draw(); persist(); return; } if (e.target.closest('[data-a=gfitSel]')) { if (!sel()) return say('먼저 요소를 골라 주세요.'); if (!D.grid) { D.grid = true; gridUi(); } act('gfit'); renderGridPop(); } }, true);
   wrap.addEventListener('change', e => { if (e.target.dataset.a === 'imgFile') { const f = e.target.files[0]; e.target.value = ''; if (f) readImg(f, addImage); } });
   document.addEventListener('pointerdown', e => { if (wrap.hidden) return; if (!e.target.closest('.xf-pop,[data-a=menu]')) qa('.xf-pop', wrap).forEach(p => { p.hidden = true; }); }, true);
 
@@ -10194,7 +10389,7 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
     return new Promise(res => { try { c.toBlob(b => res(b), 'image/png'); } catch (_) { res(null); } });
   }
   const fname = () => (q('[data-a=name]', wrap).value.trim() || (D.items.find(i => i.t === 'text') || {}).text || 'excerpt').toString().slice(0, 24).replace(/[\\/:*?"<>|\n]/g, '') || 'excerpt';
-  async function exportPng() { if (!D.items.length) return say('먼저 요소를 넣어 주세요.'); const b = await blobOf(+q('[data-a=scale]', wrap).value || 1); if (!b) return say('이미지를 만들지 못했어요. 해상도를 낮춰 보세요.'); downloadBlob(b, fname() + '.png'); }
+  async function exportPng() { if (!D.items.length) return say('먼저 요소를 넣어 주세요.'); const b = await blobOf(+q('[data-a=scale]', wrap).value || 1); if (!b) return say('이미지를 만들지 못했어요. 해상도를 낮춰 보세요.'); downloadBlob(b, X.fileName ? X.fileName(q('[data-a=fname]', wrap).value, fname(), 1, 1) : fname() + '.png'); }
   async function copyPng() { try { const b = await blobOf(+q('[data-a=scale]', wrap).value || 1); await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); say('이미지를 복사했어요.'); } catch (_) { say('이 브라우저에서는 복사가 안 돼요. PNG 저장을 써 주세요.'); } }
   function saveArchive() {
     if (!D.items.length) return say('먼저 요소를 넣어 주세요.');
@@ -10206,7 +10401,7 @@ font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
   }
   function open(it) { snap(true); D = Object.assign(newDoc(), JSON.parse(JSON.stringify(it.free))); selId = ''; q('[data-a=name]', wrap).value = it.title || ''; setMode('free'); changed(true); renderPage(); }
 
-  function renderAll() { renderProps(); renderLayers(); renderParas(); renderPage(); histUi(); draw(); }
+  function renderAll() { renderProps(); renderLayers(); renderParas(); renderPage(); histUi(); gridUi(); draw(); }
   window.xsFree = { open, state: () => D, setMode, importSimple, add, layText, boxOf };
   let m0 = 'simple'; try { m0 = localStorage.getItem(LSM) || 'simple'; } catch (_) {}
   setMode(m0);
